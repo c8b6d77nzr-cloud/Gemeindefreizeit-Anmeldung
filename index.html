@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemeindefreizeit Anmeldung</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shrink-0">
+                    <!-- Mountain / Retreat Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l6-11 4 7 3-5 5 9H3z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Gemeindefreizeit Anmeldung
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Persönliche Anmeldung &amp; transparente Kostenübersicht (1 oder 2 Nächte)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="openPriceModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold shadow-sm transition">
+                    <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span>Preisliste</span>
+                </button>
+                <button type="button" onclick="resetForm()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 text-sm font-medium transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span class="hidden sm:inline">Zurücksetzen</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+        <!-- Info Banner: Pflichtabgaben Gemeinde Dobel -->
+        <div class="mb-6 rounded-2xl bg-sky-50 border border-sky-200 p-4 flex items-start gap-3 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+            </div>
+            <div class="text-sm text-sky-950 leading-relaxed">
+                <p class="font-bold text-sky-900">Hinweis zu kommunalen Pflichtabgaben (Gemeinde Dobel)</p>
+                <p class="mt-0.5 text-sky-800">
+                    Für alle Übernachtungsgäste (inkl. Wohnmobilnutzer, ausgenommen Tagesgäste) fällt verpflichtend die <strong>Kurtaxe</strong> an:
+                    <strong>1,80 € / Nacht</strong> ab 16 Jahren und <strong>0,70 € / Nacht</strong> unter 16 Jahren.
+                    Für Übernachtungen im Haus fällt zusätzlich die verpflichtende <strong>Bettengeldabgabe von 0,25 € / Nacht</strong> pro Person an (entfällt für Wohnmobilnutzer &amp; Tagesgäste). Beides wird automatisch eingerechnet.
+                </p>
+            </div>
+        </div>
+
+        <!-- Quick Presets (alle einheitlich neutral gestaltet) -->
+        <section class="mb-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-bold text-slate-800">Schnellauswahl für deine Anmeldung</h2>
+                    <p class="text-xs text-slate-500">Wähle eine Vorlage oder stelle die Personen unten individuell zusammen.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="applyPreset('single')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                        Einzelperson
+                    </button>
+                    <button type="button" onclick="applyPreset('couple')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                        Paar (2 Erw.)
+                    </button>
+                    <button type="button" onclick="applyPreset('family')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                        Familie (2 Erw. + 2 Kinder)
+                    </button>
+                    <button type="button" onclick="applyPreset('ec_family')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition">
+                        EC-Familie (2 Erw. + 2 Kinder)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two-Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Left Column: People, Wohnmobil Pitches & Day Guests -->
+            <div class="lg:col-span-8 space-y-6">
+
+                <!-- Section Header: Übernachtungsgäste -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <span>Angemeldete Personen (Übernachtung)</span>
+                            <span id="peopleCountBadge" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">0</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            Gib Vor- und Nachname sowie das Alter bei Anreise an – Tarif, Zimmeroptionen &amp; Abgaben werden automatisch berechnet.
+                        </p>
+                    </div>
+                    <button type="button" onclick="addPerson()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Person hinzufügen</span>
+                    </button>
+                </div>
+
+                <!-- People List Container -->
+                <div id="peopleContainer" class="space-y-6"></div>
+
+                <!-- Add Person Bottom Button -->
+                <div class="flex justify-center">
+                    <button type="button" onclick="addPerson()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-dashed border-slate-300 hover:border-emerald-500 hover:bg-emerald-50/50 text-slate-600 hover:text-emerald-700 text-sm font-semibold transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                        </svg>
+                        <span>Weitere Person zur Anmeldung hinzufügen</span>
+                    </button>
+                </div>
+
+                <!-- Wohnmobil Stellplätze Section (erscheint automatisch, sobald mind. 1 Person Wohnmobil wählt) -->
+                <div id="wohnmobilPitchSection" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-300 p-5 shadow-sm"></div>
+
+                <!-- Day Guests Section (rein Tagesgäste) -->
+                <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                    <span>Tagesgäste</span>
+                                    <span id="dayGuestCountBadge" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">0</span>
+                                </h2>
+                                <p class="text-xs text-slate-500">
+                                    Ohne Übernachtung (keine Kurtaxe, kein Bettengeld) – Mahlzeiten, Kaffee &amp; Sonderkost pro Tagesgast wählbar.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addDayGuest()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            <span>Tagesgast hinzufügen</span>
+                        </button>
+                    </div>
+                    <div id="dayGuestsContainer" class="p-4 sm:p-5 space-y-4"></div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sticky Summary & Registration Submit -->
+            <aside class="lg:col-span-4 lg:sticky lg:top-24">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
+                    <!-- Summary Header -->
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white p-5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Gesamtkosten Übersicht</p>
+                        <div class="mt-2 flex items-baseline justify-between gap-2">
+                            <span id="grandTotalDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight">0,00 €</span>
+                            <span id="totalParticipantsText" class="text-xs text-slate-300 font-medium">0 Personen</span>
+                        </div>
+                        <div id="ecSavingsBanner" class="hidden mt-3 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold flex items-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="ecSavingsText">EC-Ersparnis: 0,00 €</span>
+                        </div>
+                    </div>
+
+                    <!-- Breakdown Body -->
+                    <div class="p-5 space-y-4">
+                        <div id="summaryBreakdown" class="space-y-2.5 text-sm"></div>
+
+                        <div class="border-t border-slate-200 pt-4 space-y-2 text-xs text-slate-600">
+                            <div class="flex justify-between">
+                                <span>Übernachtung &amp; Zimmer / Stellplätze</span>
+                                <span id="subTotalStay" class="font-semibold text-slate-800">0,00 €</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Extras, Sonderkost &amp; Mahlzeiten</span>
+                                <span id="subTotalExtras" class="font-semibold text-slate-800">0,00 €</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Kurtaxe (Pflicht, außer Tagesgäste)</span>
+                                <span id="subTotalKurtaxe" class="font-semibold text-slate-800">0,00 €</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Bettengeldabgabe Dobel (Pflicht, Haus)</span>
+                                <span id="subTotalBettengeld" class="font-semibold text-slate-800">0,00 €</span>
+                            </div>
+                        </div>
+
+                        <!-- Registration Email & Submit Form -->
+                        <div class="border-t border-slate-200 pt-4 space-y-3">
+                            <div>
+                                <label for="registrationEmail" class="block text-xs font-bold text-slate-700 mb-1">
+                                    E-Mail-Adresse für Anmeldebestätigung <span class="text-rose-600">*</span>
+                                </label>
+                                <input
+                                    type="email"
+                                    id="registrationEmail"
+                                    placeholder="name@beispiel.de"
+                                    oninput="handleEmailInput(this.value)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                >
+                            </div>
+
+                            <!-- Inline Validation / Server Error Box -->
+                            <div id="validationErrorBox" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800 space-y-1"></div>
+
+                            <button
+                                type="button"
+                                id="submitRegistrationBtn"
+                                onclick="submitRegistration()"
+                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-400 disabled:cursor-wait active:scale-[0.99] text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2"
+                            >
+                                <svg id="submitBtnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                </svg>
+                                <svg id="submitBtnSpinner" class="hidden w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                                </svg>
+                                <span id="submitBtnLabel">Jetzt verbindlich anmelden</span>
+                            </button>
+
+                            <p class="text-[11px] text-slate-500 text-center leading-relaxed">
+                                Bei Fragen zur Anmeldung wende dich gerne an
+                                <a href="mailto:Gemeindefreizeit.lgvbk@gmail.com" class="text-emerald-700 font-semibold hover:underline">
+                                    Gemeindefreizeit.lgvbk@gmail.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Gemeindefreizeit Anmeldung &bull; Alle Preise in EUR</span>
+            <span>Kontakt: <a href="mailto:Gemeindefreizeit.lgvbk@gmail.com" class="font-semibold text-slate-700 hover:text-emerald-700">Gemeindefreizeit.lgvbk@gmail.com</a></span>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal (nach verbindlicher Anmeldung) -->
+    <div id="confirmationModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="bg-gradient-to-r from-emerald-600 to-teal-600 p-6 text-white flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-extrabold">Erfolgreich angemeldet!</h3>
+                        <p class="text-emerald-100 text-sm mt-0.5">Vielen Dank für deine Anmeldung zur Gemeindefreizeit.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeConfirmationModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="Schließen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-5 text-sm text-slate-700">
+                <!-- Demo-Hinweis (nur sichtbar solange APPS_SCRIPT_URL noch nicht eingetragen wurde) -->
+                <div id="confirmDemoNotice" class="hidden rounded-2xl bg-sky-50 border border-sky-200 p-3.5 text-xs text-sky-900">
+                    <strong>Vorschau-Modus aktiv:</strong> Trage in der HTML-Datei deine Google Apps Script Web-App-URL bei <code class="font-mono bg-sky-100 px-1 py-0.5 rounded">APPS_SCRIPT_URL</code> ein, damit Anmeldungen automatisch in Google Sheets gespeichert und echte Bestätigungs-E-Mails versendet werden.
+                </div>
+
+                <!-- Registration ID & Email Notice -->
+                <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Anmelde-Nummer</span>
+                        <span id="confirmRegIdDisplay" class="font-mono text-sm font-extrabold text-emerald-950 bg-white px-2.5 py-1 rounded-lg border border-emerald-200">—</span>
+                    </div>
+                    <p class="text-emerald-950 font-semibold">
+                        Deine Anmeldebestätigung wurde von <strong>Gemeindefreizeit.lgvbk@gmail.com</strong> an <span id="confirmEmailDisplay" class="underline font-bold"></span> gesendet.
+                    </p>
+                    <div class="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3 text-amber-900 text-xs">
+                        <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <span>
+                            <strong>Hinweis:</strong> Falls die E-Mail nach wenigen Minuten nicht im Posteingang erscheint, prüfe bitte auch deinen <strong>Spam- bzw. Junk-Ordner</strong>.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Summary of Registered People -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Übersicht deiner Anmeldung</h4>
+                    <div id="confirmDetailsList" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Total Box -->
+                <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between">
+                    <span class="font-semibold text-slate-200">Gesamtbetrag</span>
+                    <span id="confirmGrandTotal" class="text-2xl font-extrabold text-emerald-400">0,00 €</span>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs text-slate-600 leading-relaxed">
+                    Hast du noch Fragen, Änderungswünsche oder Rückfragen zu deiner Anmeldung? Melde dich jederzeit per E-Mail unter
+                    <a href="mailto:Gemeindefreizeit.lgvbk@gmail.com" class="font-bold text-emerald-700 hover:underline">
+                        Gemeindefreizeit.lgvbk@gmail.com
+                    </a>.
+                </div>
+            </div>
+
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
+                <button type="button" onclick="closeConfirmationModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Price List Modal -->
+    <div id="priceModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Preisübersicht Gemeindefreizeit</h3>
+                    <p class="text-xs text-slate-500">Alle Grundpreise (1 Nacht) sowie Gesamtpreise für 2 Nächte</p>
+                </div>
+                <button type="button" onclick="closePriceModal()" class="p-2 rounded-xl hover:bg-slate-200 text-slate-600 transition" aria-label="Schließen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="priceModalBody" class="p-6 overflow-y-auto space-y-6 text-sm"></div>
+            <div class="px-6 py-3.5 border-t border-slate-200 bg-slate-50 flex justify-end">
+                <button type="button" onclick="closePriceModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+                    Schließen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // =========================================================================
+        // 0. BACKEND-ANBINDUNG (GOOGLE SHEETS & GMAIL BESTÄTIGUNG)
+        // =========================================================================
+        // Hinterlegte Google Apps Script Web-App-URL für Google Sheets & Gmail-Versand:
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzcu-Nx0svspSYPoOcWjr2f7-stDxjlsAxr0d_DR7zZZLgJ-ymM_KpTs0B3SIajNoUn/exec';
+
+        // =========================================================================
+        // 1. KONFIGURATION & PREISTABELLE
+        // =========================================================================
+
+        const DEFAULT_NIGHTS = 2;
+        const MAX_WOHNMOBIL_PITCHES = 5;
+
+        // Automatische Alterskategorien basierend auf dem Alter bei Anreise
+        const AGE_GROUPS = [
+            { id: 'age_0_3',   label: 'Kleinkind (0–3 Jahre)',   min: 0,  max: 3,   pricePerNight: 0.00 },
+            { id: 'age_4_7',   label: 'Kind (4–7 Jahre)',        min: 4,  max: 7,   pricePerNight: 33.00 },
+            { id: 'age_8_12',  label: 'Kind (8–12 Jahre)',       min: 8,  max: 12,  pricePerNight: 37.00 },
+            { id: 'age_13_17', label: 'Jugendliche (13–17 J.)',  min: 13, max: 17,  pricePerNight: 49.00 },
+            { id: 'adult_18',  label: 'Erwachsene (ab 18 J.)',   min: 18, max: 150, pricePerNight: 72.00 }
+        ];
+
+        // EC / FSJ Vergünstigungen (erst ab 16 Jahren sichtbar & anwählbar)
+        const EC_OPTIONS = [
+            { id: 'ec_schueler_fsj', label: 'EC Schüler / FSJ',       pricePerNight: 39.00 },
+            { id: 'ec_verdiener',    label: 'EC-Mitglied (Verdiener)', pricePerNight: 50.00 }
+        ];
+
+        // Wunschunterkunft & Wunschbelegung
+        const ROOM_OPTIONS = [
+            { id: 'standard',  label: 'Standard / Mehrbettzimmer', pricePerNight: 0.00,  minAge: 0 },
+            { id: 'dz',        label: 'Doppelzimmer (DZ)',          pricePerNight: 5.00,  minAge: 0 },
+            { id: 'ez',        label: 'Einzelzimmer',               pricePerNight: 10.00, minAge: 18 },
+            { id: 'wohnmobil', label: 'Wohnmobil (Stellplatz)',     pricePerNight: 0.00,  minAge: 0 }
+        ];
+
+        // Zuschläge, Extras & Pflichtabgaben
+        const FEES = {
+            duWcPerNight: 5.00,
+            kurtaxeAdultPerNight: 1.80,   // ab 16 Jahren
+            kurtaxeChildPerNight: 0.70,   // unter 16 Jahren
+            bettengeldPerNight: 0.25,     // pro Nacht, nur Übernachtung im Haus (nicht Wohnmobil / Tagesgast)
+            beddingOnce: 7.50,            // einmalig
+            towelOnce: 2.50,              // einmalig (1x pro Person)
+            dietGlutenPerDay: 3.00,       // pro Nacht / Tag
+            dietVeganPerDay: 6.00,        // pro Nacht / Tag
+            wohnmobilPitchPerNight: 15.00,// Pauschale pro Stellplatz & Nacht (max. 5)
+            coffeePerDay: 3.50            // Kaffee-Option für Tagesgäste & Wohnmobilnutzer
+        };
+
+        // Mahlzeitenpreise für Tagesgäste & Wohnmobilnutzer
+        const MEAL_PRICES = {
+            adult: { breakfast: 8.00, lunch: 13.00, dinner: 11.00 },
+            child: { breakfast: 6.00, lunch: 11.00, dinner: 9.00 }
+        };
+
+        // Visuelle Farbakzente pro Personenkarte (rotierend)
+        const PERSON_ACCENTS = [
+            { border: 'border-l-emerald-500', headerBg: 'bg-emerald-50/70', badge: 'bg-emerald-600 text-white', dot: 'bg-emerald-500', ring: 'border-emerald-200' },
+            { border: 'border-l-sky-500',     headerBg: 'bg-sky-50/70',     badge: 'bg-sky-600 text-white',     dot: 'bg-sky-500',     ring: 'border-sky-200' },
+            { border: 'border-l-violet-500',  headerBg: 'bg-violet-50/70',  badge: 'bg-violet-600 text-white',  dot: 'bg-violet-500',  ring: 'border-violet-200' },
+            { border: 'border-l-amber-500',   headerBg: 'bg-amber-50/70',   badge: 'bg-amber-600 text-white',   dot: 'bg-amber-500',   ring: 'border-amber-200' },
+            { border: 'border-l-rose-500',    headerBg: 'bg-rose-50/70',    badge: 'bg-rose-600 text-white',    dot: 'bg-rose-500',    ring: 'border-rose-200' },
+            { border: 'border-l-teal-500',    headerBg: 'bg-teal-50/70',    badge: 'bg-teal-600 text-white',    dot: 'bg-teal-500',    ring: 'border-teal-200' }
+        ];
+
+        // =========================================================================
+        // 2. ANWENDUNGSZUSTAND (STATE)
+        // =========================================================================
+
+        let nextPersonId = 1;
+        let nextDayGuestId = 1;
+        let isSubmitting = false;
+
+        const state = {
+            people: [],
+            dayGuests: [],
+            wohnmobilPitches: 0,
+            wohnmobilPitchNights: DEFAULT_NIGHTS,
+            email: '',
+            showValidation: false
+        };
+
+        // =========================================================================
+        // 3. HILFSFUNKTIONEN
+        // =========================================================================
+
+        function formatEuro(amount) {
+            return Number(amount || 0).toLocaleString('de-DE', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + ' €';
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function parseAge(ageVal) {
+            if (ageVal === '' || ageVal === null || ageVal === undefined) return null;
+            const cleaned = String(ageVal).replace(/\D/g, '');
+            if (cleaned === '') return null;
+            const n = parseInt(cleaned, 10);
+            if (isNaN(n) || n < 0 || n > 120) return null;
+            return n;
+        }
+
+        function getAgeGroup(ageNum) {
+            if (ageNum === null) return null;
+            return AGE_GROUPS.find(g => ageNum >= g.min && ageNum <= g.max) || AGE_GROUPS[AGE_GROUPS.length - 1];
+        }
+
+        // Erzeugt ein neues Personen-Objekt mit validierten Abhängigkeiten
+        function createPersonObject(age = '', overrides = {}) {
+            const id = nextPersonId++;
+            const ageStr = age === '' || age === null || age === undefined ? '' : String(age).replace(/\D/g, '');
+            const ageNum = parseAge(ageStr);
+            const is16Plus = ageNum !== null && ageNum >= 16;
+            const is18Plus = ageNum !== null && ageNum >= 18;
+            const isBaby = ageNum !== null && ageNum <= 3;
+
+            let ecStatus = overrides.ecStatus || null;
+            if (!is16Plus) ecStatus = null;
+
+            let roomType = overrides.roomType || 'standard';
+            if (roomType === 'ez' && !is18Plus) roomType = 'standard';
+
+            let hasDuWc = Boolean(overrides.hasDuWc);
+            // Einzelzimmer erfordert zwingend Du/WC
+            if (roomType === 'ez') hasDuWc = true;
+            if (roomType === 'wohnmobil') hasDuWc = false;
+
+            return {
+                id,
+                name: overrides.name || '',
+                age: ageStr,
+                nights: overrides.nights === 1 ? 1 : DEFAULT_NIGHTS,
+                ecStatus,
+                roomType,
+                hasDuWc,
+                bedding: Boolean(overrides.bedding),
+                towel: Boolean(overrides.towel),
+                kinderbett: isBaby ? Boolean(overrides.kinderbett) : false,
+                dietGluten: Boolean(overrides.dietGluten),
+                dietVegan: Boolean(overrides.dietVegan),
+                roomWishPerson: overrides.roomWishPerson || '',
+                roomWishOther: overrides.roomWishOther || '',
+                // Mahlzeiten & Kaffee (nur relevant bei Wohnmobil)
+                wmBreakfast: Number(overrides.wmBreakfast) || 0,
+                wmLunch: Number(overrides.wmLunch) || 0,
+                wmDinner: Number(overrides.wmDinner) || 0,
+                wmCoffee: Number(overrides.wmCoffee) || 0
+            };
+        }
+
+        function createDayGuestObject(overrides = {}) {
+            return {
+                id: nextDayGuestId++,
+                name: overrides.name || '',
+                type: overrides.type === 'child' ? 'child' : 'adult',
+                days: overrides.days === 2 ? 2 : 1,
+                breakfast: Number(overrides.breakfast) || 0,
+                lunch: Number(overrides.lunch) || 0,
+                dinner: Number(overrides.dinner) || 0,
+                coffee: Number(overrides.coffee) || 0,
+                dietGluten: Boolean(overrides.dietGluten),
+                dietVegan: Boolean(overrides.dietVegan)
+            };
+        }
+
+        // Hält die Wohnmobil-Stellplätze synchron, sobald mind. 1 Person Wohnmobil nutzt
+        function syncWohnmobilPitchDefaults() {
+            const wmPeople = state.people.filter(p => p.roomType === 'wohnmobil');
+            if (wmPeople.length === 0) {
+                state.wohnmobilPitches = 0;
+            } else {
+                if (state.wohnmobilPitches < 1) state.wohnmobilPitches = 1;
+                if (state.wohnmobilPitches > MAX_WOHNMOBIL_PITCHES) state.wohnmobilPitches = MAX_WOHNMOBIL_PITCHES;
+                const maxNights = Math.max(...wmPeople.map(p => p.nights));
+                if (state.wohnmobilPitchNights !== 1 && state.wohnmobilPitchNights !== 2) {
+                    state.wohnmobilPitchNights = maxNights;
+                }
+            }
+        }
+
+        // =========================================================================
+        // 4. PREISBERECHNUNG
+        // =========================================================================
+
+        function calculatePerson(person) {
+            const ageNum = parseAge(person.age);
+            const ageGroup = getAgeGroup(ageNum);
+            const nights = person.nights === 1 ? 1 : 2;
+
+            const is16Plus = ageNum !== null && ageNum >= 16;
+            const is18Plus = ageNum !== null && ageNum >= 18;
+            const isOver7 = ageNum !== null && ageNum > 7;
+            const isBaby = ageNum !== null && ageNum <= 3;
+            const isWohnmobil = person.roomType === 'wohnmobil';
+
+            const roomOption = ROOM_OPTIONS.find(r => r.id === person.roomType) || ROOM_OPTIONS[0];
+            const ecOption = is16Plus ? (EC_OPTIONS.find(e => e.id === person.ecStatus) || null) : null;
+
+            // Regulärer Grundpreis (Haus)
+            const regularBasePerNight = ageGroup ? ageGroup.pricePerNight : 0;
+            const regularBaseTotal = isWohnmobil ? 0 : (regularBasePerNight * nights);
+
+            // Effektiver Grundpreis (mit optionalem EC-/FSJ-Tarif, nur Haus)
+            const effectiveBasePerNight = isWohnmobil
+                ? 0
+                : (ecOption ? ecOption.pricePerNight : regularBasePerNight);
+            const baseTotal = effectiveBasePerNight * nights;
+            const tariffName = isWohnmobil
+                ? 'Wohnmobil (Stellplatz-Pauschale)'
+                : (ecOption ? ecOption.label : (ageGroup ? ageGroup.label : 'Alter noch nicht angegeben'));
+
+            // EC-Ersparnis berechnen
+            const ecSavings = (!isWohnmobil && ecOption && ageGroup)
+                ? Math.max(0, (regularBasePerNight - ecOption.pricePerNight) * nights)
+                : 0;
+            const ecIsMoreExpensive = (!isWohnmobil && ecOption && ageGroup)
+                ? (ecOption.pricePerNight > regularBasePerNight)
+                : false;
+
+            // Zimmerzuschläge & Du/WC (nur bei Übernachtung im Haus)
+            const roomSurchargeTotal = isWohnmobil ? 0 : (roomOption.pricePerNight * nights);
+            const duWcApplies = !isWohnmobil && person.hasDuWc && is16Plus;
+            const duWcTotal = duWcApplies ? (FEES.duWcPerNight * nights) : 0;
+            const roomTotal = roomSurchargeTotal + duWcTotal;
+
+            // Pflichtabgabe 1: Kurtaxe (für ALLE Personen außer Tagesgäste, inkl. Wohnmobil!)
+            const kurtaxePerNight = ageNum === null
+                ? 0
+                : (is16Plus ? FEES.kurtaxeAdultPerNight : FEES.kurtaxeChildPerNight);
+            const kurtaxeTotal = kurtaxePerNight * nights;
+
+            // Pflichtabgabe 2: Bettengeldabgabe (0,25 € / Nacht, NUR bei Hausübernachtung, NICHT Wohnmobil!)
+            const bettengeldTotal = isWohnmobil ? 0 : (FEES.bettengeldPerNight * nights);
+
+            // Einmalige Extras (nur bei Übernachtung im Haus)
+            const beddingTotal = (!isWohnmobil && person.bedding) ? FEES.beddingOnce : 0;
+            const towelTotal = (!isWohnmobil && person.towel) ? FEES.towelOnce : 0;
+
+            // Sonderkost (Gluten & Vegan: je nach Anzahl Nächte/Tage)
+            const dietGlutenTotal = person.dietGluten ? (FEES.dietGlutenPerDay * nights) : 0;
+            const dietVeganTotal = person.dietVegan ? (FEES.dietVeganPerDay * nights) : 0;
+            const dietTotal = dietGlutenTotal + dietVeganTotal;
+
+            // Wohnmobil Mahlzeiten & Kaffee
+            const mealRates = is18Plus ? MEAL_PRICES.adult : MEAL_PRICES.child;
+            const wmMealsTotal = isWohnmobil
+                ? (person.wmBreakfast * mealRates.breakfast) +
+                  (person.wmLunch * mealRates.lunch) +
+                  (person.wmDinner * mealRates.dinner) +
+                  (person.wmCoffee * FEES.coffeePerDay)
+                : 0;
+
+            const extrasTotal = beddingTotal + towelTotal + dietTotal + wmMealsTotal;
+            const stayTotal = baseTotal + roomTotal;
+            const personTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal;
+
+            return {
+                ageNum,
+                ageGroup,
+                nights,
+                is16Plus,
+                is18Plus,
+                isOver7,
+                isBaby,
+                isWohnmobil,
+                roomOption,
+                ecOption,
+                tariffName,
+                regularBasePerNight,
+                effectiveBasePerNight,
+                regularBaseTotal,
+                baseTotal,
+                ecSavings,
+                ecIsMoreExpensive,
+                roomSurchargeTotal,
+                duWcApplies,
+                duWcTotal,
+                roomTotal,
+                kurtaxePerNight,
+                kurtaxeTotal,
+                bettengeldTotal,
+                beddingTotal,
+                towelTotal,
+                dietGlutenTotal,
+                dietVeganTotal,
+                dietTotal,
+                mealRates,
+                wmMealsTotal,
+                extrasTotal,
+                stayTotal,
+                personTotal
+            };
+        }
+
+        function calculateDayGuest(guest) {
+            const rates = guest.type === 'child' ? MEAL_PRICES.child : MEAL_PRICES.adult;
+            const days = guest.days === 2 ? 2 : 1;
+            const mealsTotal =
+                (guest.breakfast * rates.breakfast) +
+                (guest.lunch * rates.lunch) +
+                (guest.dinner * rates.dinner) +
+                (guest.coffee * FEES.coffeePerDay);
+            const dietGlutenTotal = guest.dietGluten ? (FEES.dietGlutenPerDay * days) : 0;
+            const dietVeganTotal = guest.dietVegan ? (FEES.dietVeganPerDay * days) : 0;
+            const total = mealsTotal + dietGlutenTotal + dietVeganTotal;
+
+            return {
+                rates,
+                days,
+                mealsTotal,
+                dietGlutenTotal,
+                dietVeganTotal,
+                total
+            };
+        }
+
+        function calculateTotals() {
+            const personResults = state.people.map(p => ({ person: p, calc: calculatePerson(p) }));
+            const dayGuestResults = state.dayGuests.map(g => ({ guest: g, calc: calculateDayGuest(g) }));
+
+            const hasWohnmobil = state.people.some(p => p.roomType === 'wohnmobil');
+            const pitchCount = hasWohnmobil ? Math.min(MAX_WOHNMOBIL_PITCHES, Math.max(1, state.wohnmobilPitches)) : 0;
+            const pitchNights = state.wohnmobilPitchNights === 1 ? 1 : 2;
+            const wohnmobilPitchTotal = pitchCount * FEES.wohnmobilPitchPerNight * pitchNights;
+
+            let stayTotal = wohnmobilPitchTotal;
+            let extrasTotal = 0;
+            let kurtaxeTotal = 0;
+            let bettengeldTotal = 0;
+            let ecSavingsTotal = 0;
+
+            personResults.forEach(({ calc }) => {
+                stayTotal += calc.stayTotal;
+                extrasTotal += calc.extrasTotal;
+                kurtaxeTotal += calc.kurtaxeTotal;
+                bettengeldTotal += calc.bettengeldTotal;
+                ecSavingsTotal += calc.ecSavings;
+            });
+
+            dayGuestResults.forEach(({ calc }) => {
+                extrasTotal += calc.total;
+            });
+
+            const grandTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal;
+
+            return {
+                personResults,
+                dayGuestResults,
+                hasWohnmobil,
+                pitchCount,
+                pitchNights,
+                wohnmobilPitchTotal,
+                stayTotal,
+                extrasTotal,
+                kurtaxeTotal,
+                bettengeldTotal,
+                ecSavingsTotal,
+                grandTotal
+            };
+        }
+
+        // =========================================================================
+        // 5. AKTIONEN & EVENT-HANDLER
+        // =========================================================================
+
+        function addPerson(age = '', overrides = {}) {
+            state.people.push(createPersonObject(age, overrides));
+            syncWohnmobilPitchDefaults();
+            renderAll();
+        }
+
+        function removePerson(id) {
+            state.people = state.people.filter(p => p.id !== id);
+            syncWohnmobilPitchDefaults();
+            renderAll();
+        }
+
+        function duplicatePerson(id) {
+            const source = state.people.find(p => p.id === id);
+            if (!source) return;
+            const copy = createPersonObject(source.age, {
+                name: '',
+                nights: source.nights,
+                ecStatus: source.ecStatus,
+                roomType: source.roomType,
+                hasDuWc: source.hasDuWc,
+                bedding: source.bedding,
+                towel: source.towel,
+                kinderbett: source.kinderbett,
+                dietGluten: source.dietGluten,
+                dietVegan: source.dietVegan,
+                wmBreakfast: source.wmBreakfast,
+                wmLunch: source.wmLunch,
+                wmDinner: source.wmDinner,
+                wmCoffee: source.wmCoffee
+            });
+            state.people.push(copy);
+            syncWohnmobilPitchDefaults();
+            renderAll();
+        }
+
+        // Eingabe von Vor- und Nachname ohne vollständiges Re-Render (Cursor bleibt erhalten)
+        function handlePersonTextInput(id, field, value) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+            person[field] = value;
+
+            // Fehler-Markierung entfernen sobald ausgefüllt
+            if (field === 'name') {
+                const inputEl = document.getElementById(`person-name-${id}`);
+                if (inputEl && value.trim()) {
+                    inputEl.classList.remove('border-rose-400', 'bg-rose-50/40');
+                    inputEl.classList.add('border-slate-300');
+                }
+            }
+            updateSummaryOnly();
+        }
+
+        // Reines Zahleneingabefeld für Alter (ohne Pfeile) – behält Cursor-Position beim Neuzeichnen
+        function handlePersonAgeInput(id, rawValue, inputEl) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+
+            const cleaned = String(rawValue).replace(/\D/g, '').slice(0, 3);
+            if (inputEl && inputEl.value !== cleaned) {
+                inputEl.value = cleaned;
+            }
+
+            const prevAgeNum = parseAge(person.age);
+            person.age = cleaned;
+            const newAgeNum = parseAge(cleaned);
+
+            // Abhängigkeiten bei Alterswechsel bereinigen
+            if (newAgeNum === null || newAgeNum < 16) {
+                person.ecStatus = null;
+            }
+            if (newAgeNum === null || newAgeNum < 18) {
+                if (person.roomType === 'ez') {
+                    person.roomType = 'standard';
+                }
+            }
+            if (newAgeNum === null || newAgeNum > 3) {
+                person.kinderbett = false;
+            }
+
+            const prevBracket = getAgeBracketKey(prevAgeNum);
+            const newBracket = getAgeBracketKey(newAgeNum);
+
+            if (prevBracket !== newBracket) {
+                const selectionStart = inputEl ? inputEl.selectionStart : cleaned.length;
+                renderAll();
+                // Fokus und Cursor im Altersfeld wiederherstellen
+                const newInput = document.getElementById(`person-age-${id}`);
+                if (newInput) {
+                    newInput.focus();
+                    try {
+                        newInput.setSelectionRange(selectionStart, selectionStart);
+                    } catch (e) { /* ignore */ }
+                }
+            } else {
+                updatePersonTotalDisplay(id);
+                updateSummaryOnly();
+            }
+        }
+
+        function getAgeBracketKey(ageNum) {
+            if (ageNum === null) return 'empty';
+            const group = getAgeGroup(ageNum);
+            const flags = [
+                group ? group.id : 'none',
+                ageNum >= 16 ? '16p' : 'u16',
+                ageNum >= 18 ? '18p' : 'u18',
+                ageNum > 7 ? 'o7' : 'u8',
+                ageNum <= 3 ? 'baby' : 'nobaby'
+            ];
+            return flags.join('_');
+        }
+
+        function updatePersonField(id, field, value) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+            const ageNum = parseAge(person.age);
+
+            if (field === 'nights') {
+                person.nights = value === 1 ? 1 : 2;
+                syncWohnmobilPitchDefaults();
+                renderAll();
+                return;
+            }
+
+            if (field === 'ecStatus') {
+                if (ageNum === null || ageNum < 16) return;
+                // Toggle: nochmal klicken deaktiviert die Vergünstigung wieder
+                person.ecStatus = (person.ecStatus === value) ? null : value;
+                renderAll();
+                return;
+            }
+
+            if (field === 'roomType') {
+                if (value === 'ez' && (ageNum === null || ageNum < 18)) return;
+                person.roomType = value;
+                if (value === 'ez') {
+                    // Einzelzimmer aktiviert automatisch Du/WC
+                    person.hasDuWc = true;
+                } else if (value === 'wohnmobil') {
+                    person.hasDuWc = false;
+                    person.bedding = false;
+                    person.towel = false;
+                    person.kinderbett = false;
+                }
+                syncWohnmobilPitchDefaults();
+                renderAll();
+                return;
+            }
+
+            if (field === 'hasDuWc') {
+                person.hasDuWc = Boolean(value);
+                // Wird Du/WC abgewählt, springt Einzelzimmer automatisch wieder raus
+                if (!person.hasDuWc && person.roomType === 'ez') {
+                    person.roomType = 'standard';
+                }
+                renderAll();
+                return;
+            }
+
+            person[field] = value;
+            renderAll();
+        }
+
+        function adjustPersonCounter(id, field, delta) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+            const nextVal = Math.max(0, Math.min(10, (Number(person[field]) || 0) + delta));
+            person[field] = nextVal;
+            renderAll();
+        }
+
+        function adjustWohnmobilPitches(delta) {
+            const nextVal = Math.max(1, Math.min(MAX_WOHNMOBIL_PITCHES, (state.wohnmobilPitches || 1) + delta));
+            state.wohnmobilPitches = nextVal;
+            renderAll();
+        }
+
+        function setWohnmobilPitchNights(nights) {
+            state.wohnmobilPitchNights = nights === 1 ? 1 : 2;
+            renderAll();
+        }
+
+        // Tagesgäste-Handler
+        function addDayGuest() {
+            state.dayGuests.push(createDayGuestObject());
+            renderAll();
+        }
+
+        function removeDayGuest(id) {
+            state.dayGuests = state.dayGuests.filter(g => g.id !== id);
+            renderAll();
+        }
+
+        function handleDayGuestNameInput(id, value) {
+            const guest = state.dayGuests.find(g => g.id === id);
+            if (!guest) return;
+            guest.name = value;
+            const inputEl = document.getElementById(`dayguest-name-${id}`);
+            if (inputEl && value.trim()) {
+                inputEl.classList.remove('border-rose-400', 'bg-rose-50/40');
+                inputEl.classList.add('border-slate-300');
+            }
+            updateSummaryOnly();
+        }
+
+        function updateDayGuestField(id, field, value) {
+            const guest = state.dayGuests.find(g => g.id === id);
+            if (!guest) return;
+            guest[field] = value;
+            renderAll();
+        }
+
+        function adjustDayGuestCounter(id, field, delta) {
+            const guest = state.dayGuests.find(g => g.id === id);
+            if (!guest) return;
+            const nextVal = Math.max(0, Math.min(10, (Number(guest[field]) || 0) + delta));
+            guest[field] = nextVal;
+            renderAll();
+        }
+
+        function handleEmailInput(value) {
+            state.email = value;
+            const el = document.getElementById('registrationEmail');
+            if (el && value.trim()) {
+                el.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
+        }
+
+        // Schnellvorlagen
+        function applyPreset(type) {
+            state.people = [];
+            state.dayGuests = [];
+            state.wohnmobilPitches = 0;
+            state.showValidation = false;
+            hideValidationError();
+
+            if (type === 'single') {
+                state.people.push(createPersonObject('28', { nights: 2, roomType: 'standard' }));
+            } else if (type === 'couple') {
+                state.people.push(createPersonObject('34', { nights: 2, roomType: 'dz', hasDuWc: true }));
+                state.people.push(createPersonObject('32', { nights: 2, roomType: 'dz', hasDuWc: true }));
+            } else if (type === 'family') {
+                state.people.push(createPersonObject('38', { nights: 2, roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('36', { nights: 2, roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('10', { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('6',  { nights: 2, roomType: 'standard' }));
+            } else if (type === 'ec_family') {
+                state.people.push(createPersonObject('35', { nights: 2, ecStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('33', { nights: 2, ecStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('9',  { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('2',  { nights: 2, roomType: 'standard', kinderbett: true }));
+            }
+            syncWohnmobilPitchDefaults();
+            renderAll();
+        }
+
+        function resetForm() {
+            state.people = [createPersonObject('', { nights: 2 })];
+            state.dayGuests = [];
+            state.wohnmobilPitches = 0;
+            state.wohnmobilPitchNights = 2;
+            state.email = '';
+            state.showValidation = false;
+            const emailInput = document.getElementById('registrationEmail');
+            if (emailInput) emailInput.value = '';
+            hideValidationError();
+            renderAll();
+        }
+
+        // =========================================================================
+        // 6. VALIDIERUNG, DATENÜBERTRAGUNG & VERBINDLICHE ANMELDUNG
+        // =========================================================================
+
+        function hideValidationError() {
+            const box = document.getElementById('validationErrorBox');
+            if (box) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+            }
+        }
+
+        function showValidationErrors(errors, title = 'Bitte prüfe noch folgende Pflichtangaben:') {
+            const box = document.getElementById('validationErrorBox');
+            if (!box) return;
+            box.innerHTML = `
+                <p class="font-bold text-rose-900">${escapeHtml(title)}</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                    ${errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}
+                </ul>
+            `;
+            box.classList.remove('hidden');
+        }
+
+        function setSubmittingState(loading) {
+            isSubmitting = loading;
+            const btn = document.getElementById('submitRegistrationBtn');
+            const icon = document.getElementById('submitBtnIcon');
+            const spinner = document.getElementById('submitBtnSpinner');
+            const label = document.getElementById('submitBtnLabel');
+            if (!btn) return;
+
+            btn.disabled = loading;
+            if (loading) {
+                icon.classList.add('hidden');
+                spinner.classList.remove('hidden');
+                label.textContent = 'Wird gespeichert & gesendet…';
+            } else {
+                icon.classList.remove('hidden');
+                spinner.classList.add('hidden');
+                label.textContent = 'Jetzt verbindlich anmelden';
+            }
+        }
+
+        function buildRegistrationPayload() {
+            const totals = calculateTotals();
+            return {
+                email: state.email.trim(),
+                submittedAt: new Date().toISOString(),
+                people: totals.personResults.map(({ person, calc }) => ({
+                    name: person.name.trim(),
+                    age: calc.ageNum,
+                    ageGroupLabel: calc.ageGroup ? calc.ageGroup.label : '',
+                    tariffName: calc.tariffName,
+                    nights: calc.nights,
+                    ecStatusLabel: calc.ecOption ? calc.ecOption.label : '',
+                    roomType: person.roomType,
+                    roomLabel: calc.roomOption.label,
+                    isWohnmobil: calc.isWohnmobil,
+                    hasDuWc: !calc.isWohnmobil && person.hasDuWc,
+                    bedding: !calc.isWohnmobil && person.bedding,
+                    towel: !calc.isWohnmobil && person.towel,
+                    kinderbett: !calc.isWohnmobil && person.kinderbett,
+                    dietGluten: person.dietGluten,
+                    dietVegan: person.dietVegan,
+                    wmBreakfast: calc.isWohnmobil ? person.wmBreakfast : 0,
+                    wmLunch: calc.isWohnmobil ? person.wmLunch : 0,
+                    wmDinner: calc.isWohnmobil ? person.wmDinner : 0,
+                    wmCoffee: calc.isWohnmobil ? person.wmCoffee : 0,
+                    roomWishPerson: (!calc.isWohnmobil && calc.isOver7) ? person.roomWishPerson.trim() : '',
+                    roomWishOther: (!calc.isWohnmobil && calc.isOver7) ? person.roomWishOther.trim() : '',
+                    effectiveBasePerNight: calc.effectiveBasePerNight,
+                    baseTotal: calc.baseTotal,
+                    roomTotal: calc.roomTotal,
+                    extrasTotal: calc.extrasTotal,
+                    kurtaxeTotal: calc.kurtaxeTotal,
+                    bettengeldTotal: calc.bettengeldTotal,
+                    personTotal: calc.personTotal
+                })),
+                wohnmobil: {
+                    hasWohnmobil: totals.hasWohnmobil,
+                    pitchCount: totals.pitchCount,
+                    pitchNights: totals.pitchNights,
+                    pitchTotal: totals.wohnmobilPitchTotal
+                },
+                dayGuests: totals.dayGuestResults.map(({ guest, calc }) => ({
+                    name: guest.name.trim(),
+                    type: guest.type,
+                    typeLabel: guest.type === 'child' ? 'Kind' : 'Erwachsene/r',
+                    days: calc.days,
+                    breakfast: guest.breakfast,
+                    lunch: guest.lunch,
+                    dinner: guest.dinner,
+                    coffee: guest.coffee,
+                    dietGluten: guest.dietGluten,
+                    dietVegan: guest.dietVegan,
+                    total: calc.total
+                })),
+                totals: {
+                    stayTotal: totals.stayTotal,
+                    extrasTotal: totals.extrasTotal,
+                    kurtaxeTotal: totals.kurtaxeTotal,
+                    bettengeldTotal: totals.bettengeldTotal,
+                    ecSavingsTotal: totals.ecSavingsTotal,
+                    grandTotal: totals.grandTotal
+                }
+            };
+        }
+
+        async function submitRegistration() {
+            if (isSubmitting) return;
+
+            const errors = [];
+            state.showValidation = true;
+
+            if (state.people.length === 0 && state.dayGuests.length === 0) {
+                errors.push('Bitte füge mindestens eine Person oder einen Tagesgast hinzu.');
+            }
+
+            state.people.forEach((p, idx) => {
+                const label = `Person ${idx + 1}`;
+                if (!p.name || p.name.trim().length < 2) {
+                    errors.push(`${label}: Bitte Vor- und Nachname angeben.`);
+                }
+                if (parseAge(p.age) === null) {
+                    errors.push(`${label}: Bitte Alter bei Anreise angeben.`);
+                }
+            });
+
+            state.dayGuests.forEach((g, idx) => {
+                const label = `Tagesgast ${idx + 1}`;
+                if (!g.name || g.name.trim().length < 2) {
+                    errors.push(`${label}: Bitte Vor- und Nachname angeben.`);
+                }
+            });
+
+            const emailVal = (state.email || '').trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const emailEl = document.getElementById('registrationEmail');
+            if (!emailVal || !emailRegex.test(emailVal)) {
+                errors.push('Bitte gib eine gültige E-Mail-Adresse für die Bestätigung ein.');
+                if (emailEl) emailEl.classList.add('border-rose-400', 'bg-rose-50/40');
+            } else if (emailEl) {
+                emailEl.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
+
+            if (errors.length > 0) {
+                renderAll();
+                showValidationErrors(errors);
+                return;
+            }
+
+            hideValidationError();
+
+            const isBackendConfigured = APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/');
+            if (!isBackendConfigured) {
+                // Vorschau-/Demo-Modus ohne hinterlegte Web-App-URL
+                openConfirmationModal('VORSCHAU-DEMO', true);
+                return;
+            }
+
+            setSubmittingState(true);
+            try {
+                const payload = buildRegistrationPayload();
+                // text/plain vermeidet CORS-Preflight bei Google Apps Script Web-Apps
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Der Server antwortete mit Status ${response.status}.`);
+                }
+
+                const result = await response.json();
+                if (!result || result.status !== 'success') {
+                    throw new Error(result && result.message ? result.message : 'Unbekannter Fehler beim Speichern der Anmeldung.');
+                }
+
+                openConfirmationModal(result.registrationId || 'GESPEICHERT', false);
+            } catch (err) {
+                console.error('Fehler bei der Anmeldung:', err);
+                showValidationErrors(
+                    [
+                        'Die Anmeldung konnte leider nicht übermittelt werden. Bitte prüfe deine Internetverbindung und versuche es erneut.',
+                        'Falls das Problem weiterhin besteht, melde dich bitte direkt per E-Mail an Gemeindefreizeit.lgvbk@gmail.com.'
+                    ],
+                    'Übertragungsfehler:'
+                );
+            } finally {
+                setSubmittingState(false);
+            }
+        }
+
+        function openConfirmationModal(registrationId = '—', isDemo = false) {
+            const totals = calculateTotals();
+            document.getElementById('confirmEmailDisplay').textContent = state.email.trim();
+            document.getElementById('confirmRegIdDisplay').textContent = registrationId;
+            document.getElementById('confirmGrandTotal').textContent = formatEuro(totals.grandTotal);
+
+            const demoNotice = document.getElementById('confirmDemoNotice');
+            if (isDemo) {
+                demoNotice.classList.remove('hidden');
+            } else {
+                demoNotice.classList.add('hidden');
+            }
+
+            const itemsHtml = [];
+
+            totals.personResults.forEach(({ person, calc }, idx) => {
+                const nText = calc.nights === 1 ? '1 Nacht' : '2 Nächte';
+                const infoParts = [];
+                infoParts.push(`${calc.ageNum} Jahre`);
+                infoParts.push(nText);
+
+                if (calc.isWohnmobil) {
+                    infoParts.push('Wohnmobil');
+                    if (person.wmBreakfast > 0) infoParts.push(`${person.wmBreakfast}× Frühstück`);
+                    if (person.wmLunch > 0) infoParts.push(`${person.wmLunch}× Mittagessen`);
+                    if (person.wmDinner > 0) infoParts.push(`${person.wmDinner}× Abendessen`);
+                    if (person.wmCoffee > 0) infoParts.push(`${person.wmCoffee}× Kaffee`);
+                } else {
+                    if (calc.ecOption) infoParts.push(calc.ecOption.label);
+                    infoParts.push(calc.roomOption.label);
+                    if (person.hasDuWc) infoParts.push('Du/WC im Zimmer');
+                    if (person.bedding) infoParts.push('Bettwäsche');
+                    if (person.towel) infoParts.push('Handtuch');
+                    if (person.kinderbett) infoParts.push('Kinderbett');
+                }
+                if (person.dietGluten) infoParts.push('Glutenfrei');
+                if (person.dietVegan) infoParts.push('Vegan');
+
+                const wishes = [];
+                if (calc.isOver7 && person.roomWishPerson.trim()) {
+                    wishes.push(`Mit: ${escapeHtml(person.roomWishPerson.trim())}`);
+                }
+                if (calc.isOver7 && person.roomWishOther.trim()) {
+                    wishes.push(`Sonstiges: ${escapeHtml(person.roomWishOther.trim())}`);
+                }
+
+                itemsHtml.push(`
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-900">${idx + 1}. ${escapeHtml(person.name.trim())}</div>
+                            <div class="text-xs text-slate-600 mt-0.5">${infoParts.join(' • ')}</div>
+                            ${wishes.length > 0 ? `<div class="text-xs text-emerald-700 mt-1">Zimmerwunsch: ${wishes.join(' | ')}</div>` : ''}
+                        </div>
+                        <div class="font-extrabold text-slate-900 shrink-0">${formatEuro(calc.personTotal)}</div>
+                    </div>
+                `);
+            });
+
+            if (totals.hasWohnmobil) {
+                itemsHtml.push(`
+                    <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-amber-950">Wohnmobil-Stellplätze</div>
+                            <div class="text-xs text-amber-800">${totals.pitchCount} Stellplatz/Stellplätze × ${totals.pitchNights === 1 ? '1 Nacht' : '2 Nächte'} (15,00 €/Nacht)</div>
+                        </div>
+                        <div class="font-extrabold text-amber-950 shrink-0">${formatEuro(totals.wohnmobilPitchTotal)}</div>
+                    </div>
+                `);
+            }
+
+            totals.dayGuestResults.forEach(({ guest, calc }, idx) => {
+                const parts = [
+                    guest.type === 'child' ? 'Kind' : 'Erwachsene/r',
+                    calc.days === 1 ? '1 Tag' : '2 Tage'
+                ];
+                if (guest.breakfast > 0) parts.push(`${guest.breakfast}× Frühstück`);
+                if (guest.lunch > 0) parts.push(`${guest.lunch}× Mittagessen`);
+                if (guest.dinner > 0) parts.push(`${guest.dinner}× Abendessen`);
+                if (guest.coffee > 0) parts.push(`${guest.coffee}× Kaffee`);
+                if (guest.dietGluten) parts.push('Glutenfrei');
+                if (guest.dietVegan) parts.push('Vegan');
+
+                itemsHtml.push(`
+                    <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-slate-900">Tagesgast ${idx + 1}: ${escapeHtml(guest.name.trim())}</div>
+                            <div class="text-xs text-slate-600 mt-0.5">${parts.join(' • ')}</div>
+                        </div>
+                        <div class="font-extrabold text-slate-900 shrink-0">${formatEuro(calc.total)}</div>
+                    </div>
+                `);
+            });
+
+            document.getElementById('confirmDetailsList').innerHTML = itemsHtml.join('');
+            document.getElementById('confirmationModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closeConfirmationModal() {
+            document.getElementById('confirmationModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // =========================================================================
+        // 7. PREISLISTE MODAL
+        // =========================================================================
+
+        function openPriceModal() {
+            const sections = [
+                {
+                    title: 'Übernachtung im Haus (Grundpreise nach Alter)',
+                    rows: [
+                        ['Erwachsene (ab 18 Jahre)', '72,00 €', '144,00 €'],
+                        ['Jugendliche (13–17 Jahre)', '49,00 €', '98,00 €'],
+                        ['Kinder (8–12 Jahre)', '37,00 €', '74,00 €'],
+                        ['Kinder (4–7 Jahre)', '33,00 €', '66,00 €'],
+                        ['Kleinkinder (0–3 Jahre)', 'Frei', 'Frei']
+                    ]
+                },
+                {
+                    title: 'EC-Mitglieder & FSJ (ab 16 Jahren)',
+                    rows: [
+                        ['EC Schüler / FSJ', '39,00 €', '78,00 €'],
+                        ['EC-Mitglied (Verdiener)', '50,00 €', '100,00 €']
+                    ]
+                },
+                {
+                    title: 'Wunschunterkunft, Zuschläge & Pflichtabgaben',
+                    rows: [
+                        ['Doppelzimmer (DZ Belegung)', '5,00 €', '10,00 €'],
+                        ['Einzelzimmer (ab 18 J., nur mit Du/WC)', '10,00 € (+ Du/WC)', '20,00 € (+ Du/WC)'],
+                        ['Du/WC im Zimmer (ab 16 J.)', '5,00 €', '10,00 €'],
+                        ['Wohnmobilstellplatz (Pauschale, max. 5)', '15,00 €', '30,00 €'],
+                        ['Kurtaxe ab 16 J. (Pflicht, außer Tagesgäste)', '1,80 €', '3,60 €'],
+                        ['Kurtaxe unter 16 J. (Pflicht, außer Tagesgäste)', '0,70 €', '1,40 €'],
+                        ['Bettengeldabgabe Dobel (Pflicht, nur Haus)', '0,25 €', '0,50 €']
+                    ]
+                },
+                {
+                    title: 'Zusätzliche Leistungen & Sonderkost',
+                    rows: [
+                        ['Bettwäsche (pro Set, einmalig)', '7,50 €', '7,50 €'],
+                        ['Handtuch (1× pro Person, einmalig)', '2,50 €', '2,50 €'],
+                        ['Kinderbett (nur 0–3 Jahre)', 'Frei', 'Frei'],
+                        ['Sonderkost Gluten (pro Tag/Nacht)', '3,00 €', '6,00 €'],
+                        ['Sonderkost Vegan (pro Tag/Nacht)', '6,00 €', '12,00 €']
+                    ]
+                },
+                {
+                    title: 'Tagesgäste & Wohnmobil-Mahlzeiten',
+                    rows: [
+                        ['Frühstück (Erwachsene / Kinder)', '8,00 € / 6,00 €', '—'],
+                        ['Mittagessen (Erwachsene / Kinder)', '13,00 € / 11,00 €', '—'],
+                        ['Abendessen (Erwachsene / Kinder)', '11,00 € / 9,00 €', '—'],
+                        ['Kaffee-Option (pro Tag)', '3,50 €', '—']
+                    ]
+                }
+            ];
+
+            document.getElementById('priceModalBody').innerHTML = sections.map(sec => `
+                <div>
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-2">${sec.title}</h4>
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-xs text-slate-500">
+                                    <th class="py-2.5 px-3 font-semibold">Leistung / Kategorie</th>
+                                    <th class="py-2.5 px-3 font-semibold text-right">1 Nacht / Tag</th>
+                                    <th class="py-2.5 px-3 font-semibold text-right">2 Nächte</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${sec.rows.map(r => `
+                                    <tr class="hover:bg-slate-50/70">
+                                        <td class="py-2 px-3 text-slate-800 font-medium">${r[0]}</td>
+                                        <td class="py-2 px-3 text-right text-slate-600">${r[1]}</td>
+                                        <td class="py-2 px-3 text-right font-bold text-slate-900">${r[2]}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('priceModal').classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function closePriceModal() {
+            document.getElementById('priceModal').classList.add('hidden');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        // =========================================================================
+        // 8. RENDERING
+        // =========================================================================
+
+        function renderAll() {
+            renderPeople();
+            renderWohnmobilPitches();
+            renderDayGuests();
+            updateSummaryOnly();
+        }
+
+        function updatePersonTotalDisplay(id) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+            const calc = calculatePerson(person);
+            const totalEl = document.getElementById(`person-total-${id}`);
+            if (totalEl) totalEl.textContent = formatEuro(calc.personTotal);
+        }
+
+        function renderPeople() {
+            const container = document.getElementById('peopleContainer');
+            const badge = document.getElementById('peopleCountBadge');
+            badge.textContent = state.people.length;
+
+            if (state.people.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border-2 border-dashed border-slate-200 bg-white p-8 text-center">
+                        <p class="text-slate-600 font-semibold">Noch keine Übernachtungspersonen eingetragen.</p>
+                        <p class="text-xs text-slate-400 mt-1">Klicke auf „Person hinzufügen“ oder wähle oben eine Schnellauswahl.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.people.map((person, index) => {
+                const calc = calculatePerson(person);
+                const accent = PERSON_ACCENTS[index % PERSON_ACCENTS.length];
+                const n = calc.nights;
+                const nameMissing = state.showValidation && (!person.name || person.name.trim().length < 2);
+                const ageMissing = state.showValidation && calc.ageNum === null;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 border-l-[6px] ${accent.border} shadow-sm overflow-hidden transition">
+                        <!-- Card Header mit klarer Personen-Abgrenzung -->
+                        <div class="px-4 sm:px-5 py-3.5 ${accent.headerBg} border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl ${accent.badge} text-sm font-extrabold flex items-center justify-center shadow-sm shrink-0">
+                                    ${index + 1}
+                                </span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="text-sm sm:text-base font-extrabold text-slate-900">
+                                            Person ${index + 1}
+                                        </span>
+                                        ${calc.ageGroup ? `
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-slate-700 border ${accent.ring}">
+                                                ${calc.ageGroup.label}
+                                            </span>
+                                        ` : `
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">
+                                                Alter eingeben
+                                            </span>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2 sm:gap-3">
+                                <!-- 1 Nacht / 2 Nächte Umschalter -->
+                                <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200 shadow-sm">
+                                    <button type="button" onclick="updatePersonField(${person.id}, 'nights', 1)"
+                                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${n === 1 ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                                        1 Nacht
+                                    </button>
+                                    <button type="button" onclick="updatePersonField(${person.id}, 'nights', 2)"
+                                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${n === 2 ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                                        2 Nächte
+                                    </button>
+                                </div>
+
+                                <div class="text-right">
+                                    <span id="person-total-${person.id}" class="text-base sm:text-lg font-extrabold text-slate-900">
+                                        ${formatEuro(calc.personTotal)}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center gap-1 border-l border-slate-200/80 pl-2">
+                                    <button type="button" onclick="duplicatePerson(${person.id})" title="Person duplizieren"
+                                        class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-white/80 transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                        </svg>
+                                    </button>
+                                    <button type="button" onclick="removePerson(${person.id})" title="Person entfernen"
+                                        class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 sm:p-5 space-y-5">
+
+                            <!-- 1. Persönliche Pflichtangaben: Vor- und Nachname + Alter bei Anreise -->
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                                <div class="sm:col-span-8">
+                                    <label for="person-name-${person.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                        Vor- und Nachname <span class="text-rose-600">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="person-name-${person.id}"
+                                        value="${escapeHtml(person.name)}"
+                                        placeholder="z. B. Max Mustermann"
+                                        oninput="handlePersonTextInput(${person.id}, 'name', this.value)"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border ${nameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                    >
+                                    ${nameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vor- und Nachname eingeben.</p>` : ''}
+                                </div>
+
+                                <div class="sm:col-span-4">
+                                    <label for="person-age-${person.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                        Alter bei Anreise <span class="text-rose-600">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <input
+                                            type="text"
+                                            inputmode="numeric"
+                                            pattern="[0-9]*"
+                                            maxlength="3"
+                                            id="person-age-${person.id}"
+                                            value="${escapeHtml(person.age)}"
+                                            placeholder="z. B. 32"
+                                            oninput="handlePersonAgeInput(${person.id}, this.value, this)"
+                                            class="w-full px-3.5 py-2.5 pr-14 rounded-xl border ${ageMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                        >
+                                        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">Jahre</span>
+                                    </div>
+                                    ${ageMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Alter angeben.</p>` : ''}
+                                </div>
+                            </div>
+
+                            <!-- Rechnung für den Übernachtungspreis -->
+                            <div id="person-stay-calc-${person.id}" class="rounded-xl bg-slate-50 border border-slate-200/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                ${calc.isWohnmobil ? `
+                                    <span class="font-semibold text-slate-600">Übernachtungspreis (Person)</span>
+                                    <span class="text-slate-600">
+                                        <span class="font-bold text-slate-900">0,00 €</span>
+                                        <span class="text-slate-500"> (Wohnmobil – über Stellplatzpauschale)</span>
+                                    </span>
+                                ` : calc.ageNum === null ? `
+                                    <span class="font-semibold text-slate-600">Übernachtungspreis (${n === 1 ? '1 Nacht' : '2 Nächte'})</span>
+                                    <span class="text-slate-400 italic">Bitte Alter eingeben</span>
+                                ` : `
+                                    <span class="font-semibold text-slate-700">
+                                        Übernachtungspreis <span class="font-normal text-slate-500">(${calc.tariffName})</span>
+                                    </span>
+                                    <span class="text-slate-700">
+                                        <span>${n === 1 ? '1 Nacht' : '2 Nächte'} × ${formatEuro(calc.effectiveBasePerNight)}</span>
+                                        <span class="mx-1 text-slate-400">=</span>
+                                        <span class="font-extrabold text-slate-900">${formatEuro(calc.baseTotal)}</span>
+                                        ${calc.effectiveBasePerNight === 0 ? `<span class="ml-1 text-emerald-700 font-semibold">(kostenfrei)</span>` : ''}
+                                    </span>
+                                `}
+                            </div>
+
+                            <!-- 2. EC-Mitglied / FSJ Vergünstigung (NUR sichtbar ab 16 Jahren & im Haus) -->
+                            ${(!calc.isWohnmobil && calc.is16Plus) ? `
+                                <div class="pt-1">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <span class="text-xs font-bold text-slate-700">EC-Mitglied / FSJ Vergünstigung (optional, anklicken zum Aus-/Abwählen)</span>
+                                        ${calc.ecSavings > 0 ? `<span class="text-xs font-bold text-emerald-700">Du sparst ${formatEuro(calc.ecSavings)}</span>` : ''}
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        ${EC_OPTIONS.map(opt => {
+                                            const active = person.ecStatus === opt.id;
+                                            return `
+                                                <button type="button" onclick="updatePersonField(${person.id}, 'ecStatus', '${opt.id}')"
+                                                    class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition ${active
+                                                        ? 'border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-600'
+                                                        : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'}">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="w-4 h-4 rounded-full border flex items-center justify-center ${active ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-slate-300'}">
+                                                            ${active ? '<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                                                        </span>
+                                                        <span class="text-xs sm:text-sm font-semibold">${opt.label}</span>
+                                                    </div>
+                                                    <span class="text-xs font-bold ${active ? 'text-emerald-700' : 'text-slate-500'}">
+                                                        ${formatEuro(opt.pricePerNight * n)}
+                                                    </span>
+                                                </button>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                    ${calc.ecIsMoreExpensive ? `
+                                        <p class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2">
+                                            Hinweis: In dieser Altersgruppe ist der reguläre Tarif (${formatEuro(calc.regularBaseTotal)}) günstiger als der gewählte EC-Tarif. Klicke den Button erneut, um ihn abzuwählen.
+                                        </p>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+
+                            <!-- 3. Wunschunterkunft und Wunschbelegung -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-2">
+                                    Wunschunterkunft und Wunschbelegung
+                                    <span class="font-normal text-slate-500">(Wir versuchen alle Wünsche zu berücksichtigen)</span>
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                                    ${ROOM_OPTIONS.map(opt => {
+                                        const active = person.roomType === opt.id;
+                                        const disabled = opt.id === 'ez' && !calc.is18Plus;
+                                        let priceLabel = 'Inklusive';
+                                        if (opt.id === 'wohnmobil') {
+                                            priceLabel = 'Stellplatzpauschale';
+                                        } else if (opt.pricePerNight > 0) {
+                                            priceLabel = `+${formatEuro(opt.pricePerNight * n)}`;
+                                        }
+
+                                        return `
+                                            <button type="button"
+                                                ${disabled ? 'disabled' : `onclick="updatePersonField(${person.id}, 'roomType', '${opt.id}')"`}
+                                                class="px-3 py-2.5 rounded-xl border text-left transition flex flex-col justify-between ${disabled
+                                                    ? 'border-slate-100 bg-slate-50 text-slate-400 cursor-not-allowed opacity-70'
+                                                    : active
+                                                        ? 'border-emerald-600 bg-emerald-50 text-emerald-950 ring-1 ring-emerald-600'
+                                                        : 'border-slate-200 bg-white hover:border-slate-300 text-slate-700'}">
+                                                <span class="text-xs font-bold leading-snug">${opt.label}</span>
+                                                <span class="text-[11px] mt-1 ${disabled ? 'text-slate-400' : active ? 'text-emerald-700 font-semibold' : 'text-slate-500'}">
+                                                    ${disabled ? 'Erst ab 18 Jahren' : priceLabel}
+                                                </span>
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+
+                                <!-- Du/WC im Zimmer (nur bei Hausübernachtung, gekoppelt mit Einzelzimmer) -->
+                                ${!calc.isWohnmobil ? `
+                                    <label class="mt-2.5 flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border ${person.hasDuWc ? 'border-emerald-500 bg-emerald-50/60' : 'border-slate-200 bg-slate-50/60'} cursor-pointer transition">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="checkbox"
+                                                ${person.hasDuWc ? 'checked' : ''}
+                                                onchange="updatePersonField(${person.id}, 'hasDuWc', this.checked)"
+                                                class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                                            <div>
+                                                <span class="text-xs sm:text-sm font-semibold text-slate-800">Du/WC im Zimmer</span>
+                                                ${person.roomType === 'ez' ? `<span class="ml-1.5 text-[11px] font-semibold text-emerald-700">(Pflicht bei Einzelzimmer)</span>` : ''}
+                                            </div>
+                                        </div>
+                                        <span class="text-xs font-bold ${calc.duWcApplies ? 'text-emerald-700' : 'text-slate-400'}">
+                                            ${calc.is16Plus ? `+${formatEuro(FEES.duWcPerNight * n)}` : '0,00 €'}
+                                        </span>
+                                    </label>
+                                ` : ''}
+                            </div>
+
+                            <!-- 4. WOHNMOBIL: Mahlzeiten, Kaffee & Sonderkost direkt zusammen -->
+                            ${calc.isWohnmobil ? `
+                                <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 space-y-4">
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <div>
+                                            <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">Verpflegung &amp; Sonderkost (Wohnmobil)</h4>
+                                            <p class="text-[11px] text-amber-800">Kein Übernachtungspreis pro Person – Verpflegung einzeln zubuchbar (${calc.is18Plus ? 'Erwachsenen-Tarif' : 'Kinder-Tarif'}).</p>
+                                        </div>
+                                        <span class="text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-1 rounded-lg">
+                                            Verpflegung: ${formatEuro(calc.wmMealsTotal + calc.dietTotal)}
+                                        </span>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        ${renderMealStepper('Frühstück', calc.mealRates.breakfast, person.wmBreakfast, `adjustPersonCounter(${person.id}, 'wmBreakfast', -1)`, `adjustPersonCounter(${person.id}, 'wmBreakfast', 1)`)}
+                                        ${renderMealStepper('Mittagessen', calc.mealRates.lunch, person.wmLunch, `adjustPersonCounter(${person.id}, 'wmLunch', -1)`, `adjustPersonCounter(${person.id}, 'wmLunch', 1)`)}
+                                        ${renderMealStepper('Abendessen', calc.mealRates.dinner, person.wmDinner, `adjustPersonCounter(${person.id}, 'wmDinner', -1)`, `adjustPersonCounter(${person.id}, 'wmDinner', 1)`)}
+                                        ${renderMealStepper('Kaffee (pro Tag)', FEES.coffeePerDay, person.wmCoffee, `adjustPersonCounter(${person.id}, 'wmCoffee', -1)`, `adjustPersonCounter(${person.id}, 'wmCoffee', 1)`)}
+                                    </div>
+
+                                    <!-- Sonderkost direkt beim Wohnmobil-Essen -->
+                                    <div class="pt-2 border-t border-amber-200/80">
+                                        <span class="block text-xs font-bold text-amber-950 mb-2">Sonderkost (${n === 1 ? '1 Tag' : '2 Tage'})</span>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                            <label class="flex items-center justify-between px-3 py-2 rounded-xl border ${person.dietGluten ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white/70'} cursor-pointer">
+                                                <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                    <input type="checkbox" ${person.dietGluten ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'dietGluten', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                    Sonderkost (Gluten)
+                                                </span>
+                                                <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietGlutenPerDay * n)}</span>
+                                            </label>
+                                            <label class="flex items-center justify-between px-3 py-2 rounded-xl border ${person.dietVegan ? 'border-emerald-500 bg-white' : 'border-amber-200 bg-white/70'} cursor-pointer">
+                                                <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                    <input type="checkbox" ${person.dietVegan ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'dietVegan', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                    Sonderkost (Vegan)
+                                                </span>
+                                                <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietVeganPerDay * n)}</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            ` : `
+                                <!-- 4. HAUSÜBERNACHTUNG: Extras & Sonderkost -->
+                                <div>
+                                    <span class="block text-xs font-bold text-slate-700 mb-2">Extras &amp; Sonderkost</span>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                        <label class="flex items-center justify-between px-3 py-2.5 rounded-xl border ${person.bedding ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer">
+                                            <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                <input type="checkbox" ${person.bedding ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'bedding', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                Bettwäsche (einmalig)
+                                            </span>
+                                            <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.beddingOnce)}</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between px-3 py-2.5 rounded-xl border ${person.towel ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer">
+                                            <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                <input type="checkbox" ${person.towel ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'towel', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                Handtuch (1×, einmalig)
+                                            </span>
+                                            <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.towelOnce)}</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between px-3 py-2.5 rounded-xl border ${person.dietGluten ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer">
+                                            <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                <input type="checkbox" ${person.dietGluten ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'dietGluten', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                Sonderkost (Gluten)
+                                            </span>
+                                            <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietGlutenPerDay * n)}</span>
+                                        </label>
+
+                                        <label class="flex items-center justify-between px-3 py-2.5 rounded-xl border ${person.dietVegan ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer">
+                                            <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                <input type="checkbox" ${person.dietVegan ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'dietVegan', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                Sonderkost (Vegan)
+                                            </span>
+                                            <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietVeganPerDay * n)}</span>
+                                        </label>
+
+                                        ${calc.isBaby ? `
+                                            <label class="sm:col-span-2 flex items-center justify-between px-3 py-2.5 rounded-xl border ${person.kinderbett ? 'border-emerald-500 bg-emerald-50/50' : 'border-slate-200 bg-white'} cursor-pointer">
+                                                <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                                    <input type="checkbox" ${person.kinderbett ? 'checked' : ''} onchange="updatePersonField(${person.id}, 'kinderbett', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                                                    Kinderbett benötigt (nur 0–3 Jahre)
+                                                </span>
+                                                <span class="text-xs font-bold text-emerald-700">Kostenfrei</span>
+                                            </label>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `}
+
+                            <!-- 5. Zimmerwunsch (für alle Personen über 7 Jahre & Hausübernachtung) -->
+                            ${(!calc.isWohnmobil && calc.isOver7) ? `
+                                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-1">
+                                        <span class="text-xs font-bold text-slate-700">Zimmerwunsch (optional)</span>
+                                        <span class="text-[11px] text-slate-500 italic">Finale Zimmerbelegung und Berücksichtigung der Wünsche nur, wenn möglich.</span>
+                                    </div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <input
+                                            type="text"
+                                            value="${escapeHtml(person.roomWishPerson)}"
+                                            placeholder="Andere Person (z. B. Freund/in)"
+                                            oninput="handlePersonTextInput(${person.id}, 'roomWishPerson', this.value)"
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                        >
+                                        <input
+                                            type="text"
+                                            value="${escapeHtml(person.roomWishOther)}"
+                                            placeholder="Sonstiges (z. B. ruhige Lage, Erdgeschoss)"
+                                            oninput="handlePersonTextInput(${person.id}, 'roomWishOther', this.value)"
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                        >
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <!-- 6. Pflichtabgaben Gemeinde Dobel (transparent & gesperrt) -->
+                            <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3 space-y-1.5">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-900">Pflichtabgaben Gemeinde Dobel (pro Person)</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                                    <div class="flex items-center justify-between bg-white/80 rounded-lg px-2.5 py-1.5 border border-sky-100">
+                                        <span class="flex items-center gap-1.5 text-slate-700">
+                                            <input type="checkbox" checked disabled class="w-3.5 h-3.5 rounded text-sky-600 opacity-80 cursor-not-allowed">
+                                            <span>Kurtaxe (${calc.ageNum === null ? 'ab Alter' : calc.is16Plus ? 'ab 16 J.' : 'unter 16 J.'})</span>
+                                        </span>
+                                        <span class="font-bold text-sky-900">${formatEuro(calc.kurtaxeTotal)}</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-white/80 rounded-lg px-2.5 py-1.5 border border-sky-100">
+                                        <span class="flex items-center gap-1.5 text-slate-700">
+                                            <input type="checkbox" ${calc.isWohnmobil ? '' : 'checked'} disabled class="w-3.5 h-3.5 rounded text-sky-600 opacity-80 cursor-not-allowed">
+                                            <span>Bettengeldabgabe ${calc.isWohnmobil ? '(entfällt)' : `(${n}× 0,25 €)`}</span>
+                                        </span>
+                                        <span class="font-bold ${calc.isWohnmobil ? 'text-slate-400' : 'text-sky-900'}">${formatEuro(calc.bettengeldTotal)}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderMealStepper(label, unitPrice, count, onDec, onInc) {
+            return `
+                <div class="flex items-center justify-between gap-2 bg-white rounded-xl border border-slate-200 px-3 py-2">
+                    <div>
+                        <div class="text-xs font-bold text-slate-800">${label}</div>
+                        <div class="text-[11px] text-slate-500">${formatEuro(unitPrice)} / Stk.</div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="${onDec}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">−</button>
+                        <span class="w-6 text-center text-xs font-extrabold text-slate-900">${count}</span>
+                        <button type="button" onclick="${onInc}" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center justify-center transition">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderWohnmobilPitches() {
+            const section = document.getElementById('wohnmobilPitchSection');
+            const hasWohnmobil = state.people.some(p => p.roomType === 'wohnmobil');
+
+            if (!hasWohnmobil) {
+                section.classList.add('hidden');
+                section.innerHTML = '';
+                return;
+            }
+
+            const count = Math.min(MAX_WOHNMOBIL_PITCHES, Math.max(1, state.wohnmobilPitches || 1));
+            const nights = state.wohnmobilPitchNights === 1 ? 1 : 2;
+            const total = count * FEES.wohnmobilPitchPerNight * nights;
+
+            section.classList.remove('hidden');
+            section.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-900 text-xs font-extrabold">Wohnmobil-Stellplätze</span>
+                            <span class="text-xs font-semibold text-amber-800">15,00 € / Nacht pro Stellplatz (max. ${MAX_WOHNMOBIL_PITCHES})</span>
+                        </div>
+                        <p class="text-xs text-amber-900 mt-1">
+                            Wähle hier, wie viele Stellplätze insgesamt für eure Anmeldung benötigt werden. Kein Bettengeld für Wohnmobilnutzer.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex rounded-xl bg-white p-0.5 border border-amber-300">
+                            <button type="button" onclick="setWohnmobilPitchNights(1)"
+                                class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${nights === 1 ? 'bg-amber-600 text-white' : 'text-amber-900 hover:bg-amber-50'}">
+                                1 Nacht
+                            </button>
+                            <button type="button" onclick="setWohnmobilPitchNights(2)"
+                                class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${nights === 2 ? 'bg-amber-600 text-white' : 'text-amber-900 hover:bg-amber-50'}">
+                                2 Nächte
+                            </button>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-white rounded-xl border border-amber-300 px-2.5 py-1">
+                            <button type="button" onclick="adjustWohnmobilPitches(-1)" ${count <= 1 ? 'disabled' : ''}
+                                class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 disabled:opacity-40 text-amber-950 font-bold flex items-center justify-center transition">−</button>
+                            <span class="text-xs font-extrabold text-amber-950 min-w-[78px] text-center">${count} Stellplatz${count > 1 ? 'e' : ''}</span>
+                            <button type="button" onclick="adjustWohnmobilPitches(1)" ${count >= MAX_WOHNMOBIL_PITCHES ? 'disabled' : ''}
+                                class="w-7 h-7 rounded-lg bg-amber-100 hover:bg-amber-200 disabled:opacity-40 text-amber-950 font-bold flex items-center justify-center transition">+</button>
+                        </div>
+
+                        <span class="text-base font-extrabold text-amber-950">${formatEuro(total)}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderDayGuests() {
+            const container = document.getElementById('dayGuestsContainer');
+            const badge = document.getElementById('dayGuestCountBadge');
+            badge.textContent = state.dayGuests.length;
+
+            if (state.dayGuests.length === 0) {
+                container.innerHTML = `
+                    <p class="text-xs sm:text-sm text-slate-400 text-center py-3">
+                        Keine Tagesgäste hinzugefügt. Klicke oben rechts auf „Tagesgast hinzufügen“, wenn jemand nur tagsüber teilnimmt.
+                    </p>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.dayGuests.map((guest, idx) => {
+                const calc = calculateDayGuest(guest);
+                const nameMissing = state.showValidation && (!guest.name || guest.name.trim().length < 2);
+
+                return `
+                    <div class="rounded-2xl border border-indigo-200 border-l-4 border-l-indigo-500 bg-indigo-50/30 p-4 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-indigo-600 text-white text-xs font-extrabold flex items-center justify-center">
+                                    T${idx + 1}
+                                </span>
+                                <span class="text-sm font-extrabold text-slate-900">Tagesgast ${idx + 1}</span>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200">
+                                    <button type="button" onclick="updateDayGuestField(${guest.id}, 'days', 1)"
+                                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${calc.days === 1 ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'}">
+                                        1 Tag
+                                    </button>
+                                    <button type="button" onclick="updateDayGuestField(${guest.id}, 'days', 2)"
+                                        class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${calc.days === 2 ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:text-slate-900'}">
+                                        2 Tage
+                                    </button>
+                                </div>
+
+                                <span id="dayguest-total-${guest.id}" class="text-base font-extrabold text-slate-900">${formatEuro(calc.total)}</span>
+                                <button type="button" onclick="removeDayGuest(${guest.id})" title="Tagesgast entfernen"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pflichtfeld Name + Erwachsene/r vs Kind -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                            <div class="sm:col-span-7">
+                                <label for="dayguest-name-${guest.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                    Vor- und Nachname <span class="text-rose-600">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="dayguest-name-${guest.id}"
+                                    value="${escapeHtml(guest.name)}"
+                                    placeholder="z. B. Lisa Beispiel"
+                                    oninput="handleDayGuestNameInput(${guest.id}, this.value)"
+                                    class="w-full px-3.5 py-2 rounded-xl border ${nameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                >
+                                ${nameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vor- und Nachname eingeben.</p>` : ''}
+                            </div>
+                            <div class="sm:col-span-5">
+                                <span class="block text-xs font-bold text-slate-700 mb-1">Preiskategorie</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" onclick="updateDayGuestField(${guest.id}, 'type', 'adult')"
+                                        class="py-2 px-2 rounded-xl border text-xs font-bold transition ${guest.type === 'adult' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+                                        Erwachsene/r
+                                    </button>
+                                    <button type="button" onclick="updateDayGuestField(${guest.id}, 'type', 'child')"
+                                        class="py-2 px-2 rounded-xl border text-xs font-bold transition ${guest.type === 'child' ? 'border-indigo-600 bg-indigo-600 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+                                        Kind
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mahlzeiten & Kaffee -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${renderMealStepper('Frühstück', calc.rates.breakfast, guest.breakfast, `adjustDayGuestCounter(${guest.id}, 'breakfast', -1)`, `adjustDayGuestCounter(${guest.id}, 'breakfast', 1)`)}
+                            ${renderMealStepper('Mittagessen', calc.rates.lunch, guest.lunch, `adjustDayGuestCounter(${guest.id}, 'lunch', -1)`, `adjustDayGuestCounter(${guest.id}, 'lunch', 1)`)}
+                            ${renderMealStepper('Abendessen', calc.rates.dinner, guest.dinner, `adjustDayGuestCounter(${guest.id}, 'dinner', -1)`, `adjustDayGuestCounter(${guest.id}, 'dinner', 1)`)}
+                            ${renderMealStepper('Kaffee (pro Tag)', FEES.coffeePerDay, guest.coffee, `adjustDayGuestCounter(${guest.id}, 'coffee', -1)`, `adjustDayGuestCounter(${guest.id}, 'coffee', 1)`)}
+                        </div>
+
+                        <!-- Sonderkost für Tagesgäste -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <label class="flex items-center justify-between px-3 py-2 rounded-xl border ${guest.dietGluten ? 'border-indigo-500 bg-white' : 'border-slate-200 bg-white/80'} cursor-pointer">
+                                <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                    <input type="checkbox" ${guest.dietGluten ? 'checked' : ''} onchange="updateDayGuestField(${guest.id}, 'dietGluten', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                                    Sonderkost (Gluten)
+                                </span>
+                                <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietGlutenPerDay * calc.days)}</span>
+                            </label>
+                            <label class="flex items-center justify-between px-3 py-2 rounded-xl border ${guest.dietVegan ? 'border-indigo-500 bg-white' : 'border-slate-200 bg-white/80'} cursor-pointer">
+                                <span class="flex items-center gap-2 text-xs font-semibold text-slate-800">
+                                    <input type="checkbox" ${guest.dietVegan ? 'checked' : ''} onchange="updateDayGuestField(${guest.id}, 'dietVegan', this.checked)" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500">
+                                    Sonderkost (Vegan)
+                                </span>
+                                <span class="text-xs font-bold text-slate-600">+${formatEuro(FEES.dietVeganPerDay * calc.days)}</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateSummaryOnly() {
+            const totals = calculateTotals();
+
+            document.getElementById('grandTotalDisplay').textContent = formatEuro(totals.grandTotal);
+            const totalCount = state.people.length + state.dayGuests.length;
+            document.getElementById('totalParticipantsText').textContent =
+                `${state.people.length} Übern. • ${state.dayGuests.length} Tagesg.`;
+
+            const ecBanner = document.getElementById('ecSavingsBanner');
+            if (totals.ecSavingsTotal > 0) {
+                ecBanner.classList.remove('hidden');
+                document.getElementById('ecSavingsText').textContent = `EC-Ersparnis insgesamt: ${formatEuro(totals.ecSavingsTotal)}`;
+            } else {
+                ecBanner.classList.add('hidden');
+            }
+
+            document.getElementById('subTotalStay').textContent = formatEuro(totals.stayTotal);
+            document.getElementById('subTotalExtras').textContent = formatEuro(totals.extrasTotal);
+            document.getElementById('subTotalKurtaxe').textContent = formatEuro(totals.kurtaxeTotal);
+            document.getElementById('subTotalBettengeld').textContent = formatEuro(totals.bettengeldTotal);
+
+            const breakdownEl = document.getElementById('summaryBreakdown');
+            if (totalCount === 0) {
+                breakdownEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">Noch keine Teilnehmer ausgewählt.</p>`;
+                return;
+            }
+
+            const lines = [];
+
+            totals.personResults.forEach(({ person, calc: c }, idx) => {
+                const accent = PERSON_ACCENTS[idx % PERSON_ACCENTS.length];
+                const displayName = person.name.trim() || `Person ${idx + 1}`;
+                const nText = c.nights === 1 ? '1 Nacht' : '2 Nächte';
+                const details = [];
+
+                if (c.isWohnmobil) {
+                    details.push(`Wohnmobil (${nText})`);
+                    if (c.wmMealsTotal > 0) details.push(`Essen/Kaffee: +${formatEuro(c.wmMealsTotal)}`);
+                } else {
+                    details.push(`${c.tariffName} (${nText}): ${formatEuro(c.baseTotal)}`);
+                    if (c.roomSurchargeTotal > 0) details.push(`${c.roomOption.label}: +${formatEuro(c.roomSurchargeTotal)}`);
+                    if (c.duWcTotal > 0) details.push(`Du/WC: +${formatEuro(c.duWcTotal)}`);
+                    if (c.beddingTotal > 0) details.push(`Bettwäsche: +${formatEuro(c.beddingTotal)}`);
+                    if (c.towelTotal > 0) details.push(`Handtuch: +${formatEuro(c.towelTotal)}`);
+                }
+                if (c.dietTotal > 0) details.push(`Sonderkost: +${formatEuro(c.dietTotal)}`);
+                if (c.kurtaxeTotal > 0) details.push(`Kurtaxe: +${formatEuro(c.kurtaxeTotal)}`);
+                if (c.bettengeldTotal > 0) details.push(`Bettengeld: +${formatEuro(c.bettengeldTotal)}`);
+
+                lines.push(`
+                    <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-bold text-slate-800 flex items-center gap-1.5 truncate">
+                                <span class="w-2.5 h-2.5 rounded-full ${accent.dot} shrink-0"></span>
+                                <span class="truncate">${escapeHtml(displayName)}</span>
+                            </span>
+                            <span class="font-extrabold text-slate-900 shrink-0">${formatEuro(c.personTotal)}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-1 leading-snug">${details.join(' • ')}</p>
+                    </div>
+                `);
+            });
+
+            if (totals.hasWohnmobil) {
+                lines.push(`
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-amber-950 text-xs">Wohnmobil-Stellplätze</div>
+                            <div class="text-[11px] text-amber-800">${totals.pitchCount}× (${totals.pitchNights === 1 ? '1 Nacht' : '2 Nächte'})</div>
+                        </div>
+                        <span class="font-extrabold text-amber-950">${formatEuro(totals.wohnmobilPitchTotal)}</span>
+                    </div>
+                `);
+            }
+
+            totals.dayGuestResults.forEach(({ guest, calc: c }, idx) => {
+                const displayName = guest.name.trim() || `Tagesgast ${idx + 1}`;
+                lines.push(`
+                    <div class="rounded-xl bg-indigo-50/50 border border-indigo-200/70 p-2.5 flex items-center justify-between gap-2">
+                        <div class="truncate">
+                            <div class="font-bold text-slate-800 text-xs truncate">${escapeHtml(displayName)} (Tagesgast)</div>
+                            <div class="text-[11px] text-slate-500">${guest.type === 'child' ? 'Kind' : 'Erwachsene/r'} • ${c.days === 1 ? '1 Tag' : '2 Tage'}</div>
+                        </div>
+                        <span class="font-extrabold text-slate-900 shrink-0">${formatEuro(c.total)}</span>
+                    </div>
+                `);
+            });
+
+            breakdownEl.innerHTML = lines.join('');
+        }
+
+        // =========================================================================
+        // 9. INITIALISIERUNG
+        // =========================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Standardmäßig mit einer leeren Person (2 Nächte) starten
+            state.people.push(createPersonObject('', { nights: DEFAULT_NIGHTS }));
+            renderAll();
+        });
+    </script>
+</body>
+</html>
