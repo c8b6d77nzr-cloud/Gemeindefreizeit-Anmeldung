@@ -72,11 +72,11 @@
                 </svg>
             </div>
             <div class="text-sm text-sky-950 leading-relaxed">
-                <p class="font-bold text-sky-900">Hinweis zu kommunalen Pflichtabgaben (Gemeinde Dobel)</p>
+                <p class="font-bold text-sky-900">Hinweis zu kommunalen Pflichtabgaben &amp; Zuschlägen (Gemeinde Dobel)</p>
                 <p class="mt-0.5 text-sky-800">
                     Für alle Übernachtungsgäste (inkl. Wohnmobilnutzer, ausgenommen Tagesgäste) fällt verpflichtend die <strong>Kurtaxe</strong> an:
                     <strong>1,80 € / Nacht</strong> ab 16 Jahren und <strong>0,70 € / Nacht</strong> unter 16 Jahren.
-                    Für Übernachtungen im Haus fällt zusätzlich die verpflichtende <strong>Bettengeldabgabe von 0,25 € / Nacht</strong> pro Person an (entfällt für Wohnmobilnutzer &amp; Tagesgäste). Beides wird automatisch eingerechnet.
+                    Für Übernachtungen im Haus fällt zusätzlich die verpflichtende <strong>Bettengeldabgabe von 0,25 € / Nacht</strong> sowie bei nur <strong>1 Übernachtung</strong> ein verpflichtender <strong>Nachtzuschlag von 15,00 €</strong> pro Person an (beides entfällt für Wohnmobilnutzer &amp; Tagesgäste). Alle Pflichtabgaben werden automatisch eingerechnet.
                 </p>
             </div>
         </div>
@@ -215,9 +215,18 @@
                                 <span>Bettengeldabgabe Dobel (Pflicht, Haus)</span>
                                 <span id="subTotalBettengeld" class="font-semibold text-slate-800">0,00 €</span>
                             </div>
+                            <div class="flex justify-between">
+                                <span>Nachtzuschlag (Pflicht bei 1 Nacht, Haus)</span>
+                                <span id="subTotalSingleNight" class="font-semibold text-slate-800">0,00 €</span>
+                            </div>
                         </div>
 
-                        <!-- Registration Email & Submit Form -->
+                        <!-- Zahlungshinweis Barzahlung vor Ort -->
+                        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 px-3 py-2 text-[11px] text-emerald-900 font-medium">
+                            Die Bezahlung erfolgt am Tag der Freizeit vor Ort in bar.
+                        </div>
+
+                        <!-- Registration Email, Phone & Submit Form -->
                         <div class="border-t border-slate-200 pt-4 space-y-3">
                             <div>
                                 <label for="registrationEmail" class="block text-xs font-bold text-slate-700 mb-1">
@@ -228,6 +237,19 @@
                                     id="registrationEmail"
                                     placeholder="name@beispiel.de"
                                     oninput="handleEmailInput(this.value)"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                >
+                            </div>
+
+                            <div>
+                                <label for="registrationPhone" class="block text-xs font-bold text-slate-700 mb-1">
+                                    Handynummer <span class="text-rose-600">*</span>
+                                </label>
+                                <input
+                                    type="tel"
+                                    id="registrationPhone"
+                                    placeholder="z. B. 0170 1234567"
+                                    oninput="handlePhoneInput(this.value)"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                 >
                             </div>
@@ -309,6 +331,12 @@
                     <p class="text-emerald-950 font-semibold">
                         Deine Anmeldebestätigung wurde von <strong>Gemeindefreizeit.lgvbk@gmail.com</strong> an <span id="confirmEmailDisplay" class="underline font-bold"></span> gesendet.
                     </p>
+                    <p class="text-xs text-emerald-900">
+                        Hinterlegte Handynummer: <span id="confirmPhoneDisplay" class="font-bold"></span>
+                    </p>
+                    <p class="text-xs text-emerald-950 font-semibold pt-1">
+                        Zahlungshinweis: Bitte bezahle den Betrag am Tag der Freizeit vor Ort in bar.
+                    </p>
                     <div class="flex items-start gap-2 rounded-xl bg-amber-50 border border-amber-200 p-3 text-amber-900 text-xs">
                         <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -327,7 +355,7 @@
 
                 <!-- Total Box -->
                 <div class="rounded-2xl bg-slate-900 text-white p-4 flex items-center justify-between">
-                    <span class="font-semibold text-slate-200">Gesamtbetrag</span>
+                    <span class="font-semibold text-slate-200">Gesamtbetrag (Barzahlung vor Ort)</span>
                     <span id="confirmGrandTotal" class="text-2xl font-extrabold text-emerald-400">0,00 €</span>
                 </div>
 
@@ -415,6 +443,7 @@
             kurtaxeAdultPerNight: 1.80,   // ab 16 Jahren
             kurtaxeChildPerNight: 0.70,   // unter 16 Jahren
             bettengeldPerNight: 0.25,     // pro Nacht, nur Übernachtung im Haus (nicht Wohnmobil / Tagesgast)
+            singleNightSurcharge: 15.00,  // Pflichtzuschlag bei nur 1 Nacht im Haus (nicht Wohnmobil / Tagesgast)
             beddingOnce: 7.50,            // einmalig
             towelOnce: 2.50,              // einmalig (1x pro Person)
             dietGlutenPerDay: 3.00,       // pro Nacht / Tag
@@ -453,6 +482,7 @@
             wohnmobilPitches: 0,
             wohnmobilPitchNights: DEFAULT_NIGHTS,
             email: '',
+            phone: '',
             showValidation: false
         };
 
@@ -474,6 +504,13 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function getFullName(entity) {
+            return [entity.firstName, entity.lastName]
+                .map(s => String(s || '').trim())
+                .filter(Boolean)
+                .join(' ');
         }
 
         function parseAge(ageVal) {
@@ -512,7 +549,8 @@
 
             return {
                 id,
-                name: overrides.name || '',
+                firstName: overrides.firstName || '',
+                lastName: overrides.lastName || '',
                 age: ageStr,
                 nights: overrides.nights === 1 ? 1 : DEFAULT_NIGHTS,
                 ecStatus,
@@ -536,7 +574,8 @@
         function createDayGuestObject(overrides = {}) {
             return {
                 id: nextDayGuestId++,
-                name: overrides.name || '',
+                firstName: overrides.firstName || '',
+                lastName: overrides.lastName || '',
                 type: overrides.type === 'child' ? 'child' : 'adult',
                 days: overrides.days === 2 ? 2 : 1,
                 breakfast: Number(overrides.breakfast) || 0,
@@ -617,6 +656,9 @@
             // Pflichtabgabe 2: Bettengeldabgabe (0,25 € / Nacht, NUR bei Hausübernachtung, NICHT Wohnmobil!)
             const bettengeldTotal = isWohnmobil ? 0 : (FEES.bettengeldPerNight * nights);
 
+            // Pflichtabgabe 3: Nachtzuschlag (15,00 € bei nur 1 Nacht im Haus, NICHT Wohnmobil!)
+            const singleNightSurchargeTotal = (!isWohnmobil && nights === 1) ? FEES.singleNightSurcharge : 0;
+
             // Einmalige Extras (nur bei Übernachtung im Haus)
             const beddingTotal = (!isWohnmobil && person.bedding) ? FEES.beddingOnce : 0;
             const towelTotal = (!isWohnmobil && person.towel) ? FEES.towelOnce : 0;
@@ -637,7 +679,7 @@
 
             const extrasTotal = beddingTotal + towelTotal + dietTotal + wmMealsTotal;
             const stayTotal = baseTotal + roomTotal;
-            const personTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal;
+            const personTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal + singleNightSurchargeTotal;
 
             return {
                 ageNum,
@@ -664,6 +706,7 @@
                 kurtaxePerNight,
                 kurtaxeTotal,
                 bettengeldTotal,
+                singleNightSurchargeTotal,
                 beddingTotal,
                 towelTotal,
                 dietGlutenTotal,
@@ -712,6 +755,7 @@
             let extrasTotal = 0;
             let kurtaxeTotal = 0;
             let bettengeldTotal = 0;
+            let singleNightSurchargeTotal = 0;
             let ecSavingsTotal = 0;
 
             personResults.forEach(({ calc }) => {
@@ -719,6 +763,7 @@
                 extrasTotal += calc.extrasTotal;
                 kurtaxeTotal += calc.kurtaxeTotal;
                 bettengeldTotal += calc.bettengeldTotal;
+                singleNightSurchargeTotal += calc.singleNightSurchargeTotal;
                 ecSavingsTotal += calc.ecSavings;
             });
 
@@ -726,7 +771,7 @@
                 extrasTotal += calc.total;
             });
 
-            const grandTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal;
+            const grandTotal = stayTotal + extrasTotal + kurtaxeTotal + bettengeldTotal + singleNightSurchargeTotal;
 
             return {
                 personResults,
@@ -739,6 +784,7 @@
                 extrasTotal,
                 kurtaxeTotal,
                 bettengeldTotal,
+                singleNightSurchargeTotal,
                 ecSavingsTotal,
                 grandTotal
             };
@@ -764,7 +810,8 @@
             const source = state.people.find(p => p.id === id);
             if (!source) return;
             const copy = createPersonObject(source.age, {
-                name: '',
+                firstName: '',
+                lastName: '',
                 nights: source.nights,
                 ecStatus: source.ecStatus,
                 roomType: source.roomType,
@@ -784,15 +831,16 @@
             renderAll();
         }
 
-        // Eingabe von Vor- und Nachname ohne vollständiges Re-Render (Cursor bleibt erhalten)
+        // Eingabe von Vor- und Nachname sowie Zimmerwünschen ohne vollständiges Re-Render (Cursor bleibt erhalten)
         function handlePersonTextInput(id, field, value) {
             const person = state.people.find(p => p.id === id);
             if (!person) return;
             person[field] = value;
 
             // Fehler-Markierung entfernen sobald ausgefüllt
-            if (field === 'name') {
-                const inputEl = document.getElementById(`person-name-${id}`);
+            if (field === 'firstName' || field === 'lastName') {
+                const inputId = field === 'firstName' ? `person-firstname-${id}` : `person-lastname-${id}`;
+                const inputEl = document.getElementById(inputId);
                 if (inputEl && value.trim()) {
                     inputEl.classList.remove('border-rose-400', 'bg-rose-50/40');
                     inputEl.classList.add('border-slate-300');
@@ -942,14 +990,17 @@
             renderAll();
         }
 
-        function handleDayGuestNameInput(id, value) {
+        function handleDayGuestTextInput(id, field, value) {
             const guest = state.dayGuests.find(g => g.id === id);
             if (!guest) return;
-            guest.name = value;
-            const inputEl = document.getElementById(`dayguest-name-${id}`);
-            if (inputEl && value.trim()) {
-                inputEl.classList.remove('border-rose-400', 'bg-rose-50/40');
-                inputEl.classList.add('border-slate-300');
+            guest[field] = value;
+            if (field === 'firstName' || field === 'lastName') {
+                const inputId = field === 'firstName' ? `dayguest-firstname-${id}` : `dayguest-lastname-${id}`;
+                const inputEl = document.getElementById(inputId);
+                if (inputEl && value.trim()) {
+                    inputEl.classList.remove('border-rose-400', 'bg-rose-50/40');
+                    inputEl.classList.add('border-slate-300');
+                }
             }
             updateSummaryOnly();
         }
@@ -972,6 +1023,14 @@
         function handleEmailInput(value) {
             state.email = value;
             const el = document.getElementById('registrationEmail');
+            if (el && value.trim()) {
+                el.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
+        }
+
+        function handlePhoneInput(value) {
+            state.phone = value;
+            const el = document.getElementById('registrationPhone');
             if (el && value.trim()) {
                 el.classList.remove('border-rose-400', 'bg-rose-50/40');
             }
@@ -1011,15 +1070,18 @@
             state.wohnmobilPitches = 0;
             state.wohnmobilPitchNights = 2;
             state.email = '';
+            state.phone = '';
             state.showValidation = false;
             const emailInput = document.getElementById('registrationEmail');
             if (emailInput) emailInput.value = '';
+            const phoneInput = document.getElementById('registrationPhone');
+            if (phoneInput) phoneInput.value = '';
             hideValidationError();
             renderAll();
         }
 
         // =========================================================================
-        // 6. VALIDIERUNG, DATENÜBERTRAGUNG & VERBINDLICHE ANMELDUNG
+        // 6. VALIDIERUNG & VERBINDLICHE ANMELDUNG (GOOGLE SHEETS + GMAIL)
         // =========================================================================
 
         function hideValidationError() {
@@ -1042,37 +1104,34 @@
             box.classList.remove('hidden');
         }
 
-        function setSubmittingState(loading) {
+        function setSubmitLoading(loading) {
             isSubmitting = loading;
             const btn = document.getElementById('submitRegistrationBtn');
             const icon = document.getElementById('submitBtnIcon');
             const spinner = document.getElementById('submitBtnSpinner');
             const label = document.getElementById('submitBtnLabel');
-            if (!btn) return;
 
-            btn.disabled = loading;
-            if (loading) {
-                icon.classList.add('hidden');
-                spinner.classList.remove('hidden');
-                label.textContent = 'Wird gespeichert & gesendet…';
-            } else {
-                icon.classList.remove('hidden');
-                spinner.classList.add('hidden');
-                label.textContent = 'Jetzt verbindlich anmelden';
-            }
+            if (btn) btn.disabled = loading;
+            if (icon) icon.classList.toggle('hidden', loading);
+            if (spinner) spinner.classList.toggle('hidden', !loading);
+            if (label) label.textContent = loading ? 'Anmeldung wird übermittelt…' : 'Jetzt verbindlich anmelden';
         }
 
         function buildRegistrationPayload() {
             const totals = calculateTotals();
             return {
                 email: state.email.trim(),
+                phone: state.phone.trim(),
                 submittedAt: new Date().toISOString(),
                 people: totals.personResults.map(({ person, calc }) => ({
-                    name: person.name.trim(),
+                    firstName: person.firstName.trim(),
+                    lastName: person.lastName.trim(),
+                    name: getFullName(person),
                     age: calc.ageNum,
                     ageGroupLabel: calc.ageGroup ? calc.ageGroup.label : '',
                     tariffName: calc.tariffName,
                     nights: calc.nights,
+                    ecStatus: calc.ecOption ? calc.ecOption.id : '',
                     ecStatusLabel: calc.ecOption ? calc.ecOption.label : '',
                     roomType: person.roomType,
                     roomLabel: calc.roomOption.label,
@@ -1087,6 +1146,7 @@
                     wmLunch: calc.isWohnmobil ? person.wmLunch : 0,
                     wmDinner: calc.isWohnmobil ? person.wmDinner : 0,
                     wmCoffee: calc.isWohnmobil ? person.wmCoffee : 0,
+                    wmMealsTotal: calc.isWohnmobil ? calc.wmMealsTotal : 0,
                     roomWishPerson: (!calc.isWohnmobil && calc.isOver7) ? person.roomWishPerson.trim() : '',
                     roomWishOther: (!calc.isWohnmobil && calc.isOver7) ? person.roomWishOther.trim() : '',
                     effectiveBasePerNight: calc.effectiveBasePerNight,
@@ -1095,6 +1155,7 @@
                     extrasTotal: calc.extrasTotal,
                     kurtaxeTotal: calc.kurtaxeTotal,
                     bettengeldTotal: calc.bettengeldTotal,
+                    singleNightSurchargeTotal: calc.singleNightSurchargeTotal,
                     personTotal: calc.personTotal
                 })),
                 wohnmobil: {
@@ -1104,7 +1165,9 @@
                     pitchTotal: totals.wohnmobilPitchTotal
                 },
                 dayGuests: totals.dayGuestResults.map(({ guest, calc }) => ({
-                    name: guest.name.trim(),
+                    firstName: guest.firstName.trim(),
+                    lastName: guest.lastName.trim(),
+                    name: getFullName(guest),
                     type: guest.type,
                     typeLabel: guest.type === 'child' ? 'Kind' : 'Erwachsene/r',
                     days: calc.days,
@@ -1121,6 +1184,7 @@
                     extrasTotal: totals.extrasTotal,
                     kurtaxeTotal: totals.kurtaxeTotal,
                     bettengeldTotal: totals.bettengeldTotal,
+                    singleNightSurchargeTotal: totals.singleNightSurchargeTotal,
                     ecSavingsTotal: totals.ecSavingsTotal,
                     grandTotal: totals.grandTotal
                 }
@@ -1139,8 +1203,11 @@
 
             state.people.forEach((p, idx) => {
                 const label = `Person ${idx + 1}`;
-                if (!p.name || p.name.trim().length < 2) {
-                    errors.push(`${label}: Bitte Vor- und Nachname angeben.`);
+                if (!p.firstName || !p.firstName.trim()) {
+                    errors.push(`${label}: Bitte Vornamen angeben.`);
+                }
+                if (!p.lastName || !p.lastName.trim()) {
+                    errors.push(`${label}: Bitte Nachnamen angeben.`);
                 }
                 if (parseAge(p.age) === null) {
                     errors.push(`${label}: Bitte Alter bei Anreise angeben.`);
@@ -1149,8 +1216,11 @@
 
             state.dayGuests.forEach((g, idx) => {
                 const label = `Tagesgast ${idx + 1}`;
-                if (!g.name || g.name.trim().length < 2) {
-                    errors.push(`${label}: Bitte Vor- und Nachname angeben.`);
+                if (!g.firstName || !g.firstName.trim()) {
+                    errors.push(`${label}: Bitte Vornamen angeben.`);
+                }
+                if (!g.lastName || !g.lastName.trim()) {
+                    errors.push(`${label}: Bitte Nachnamen angeben.`);
                 }
             });
 
@@ -1164,6 +1234,16 @@
                 emailEl.classList.remove('border-rose-400', 'bg-rose-50/40');
             }
 
+            const phoneVal = (state.phone || '').trim();
+            const phoneDigits = phoneVal.replace(/\D/g, '');
+            const phoneEl = document.getElementById('registrationPhone');
+            if (!phoneVal || phoneDigits.length < 6 || !/^[+\d\s()/-]+$/.test(phoneVal)) {
+                errors.push('Bitte gib eine gültige Handynummer ein.');
+                if (phoneEl) phoneEl.classList.add('border-rose-400', 'bg-rose-50/40');
+            } else if (phoneEl) {
+                phoneEl.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
+
             if (errors.length > 0) {
                 renderAll();
                 showValidationErrors(errors);
@@ -1172,58 +1252,59 @@
 
             hideValidationError();
 
-            const isBackendConfigured = APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/');
-            if (!isBackendConfigured) {
-                // Vorschau-/Demo-Modus ohne hinterlegte Web-App-URL
-                openConfirmationModal('VORSCHAU-DEMO', true);
+            // Falls noch keine Web-App-URL konfiguriert ist, Demo-Modus öffnen
+            if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('DEINE_APPS_SCRIPT_WEBAPP_URL')) {
+                const demoId = 'GF-DEMO-' + Math.floor(1000 + Math.random() * 9000);
+                openConfirmationModal(demoId, true);
                 return;
             }
 
-            setSubmittingState(true);
+            // Echte Übermittlung an Google Apps Script (Google Sheets + Gmail)
+            setSubmitLoading(true);
             try {
                 const payload = buildRegistrationPayload();
-                // text/plain vermeidet CORS-Preflight bei Google Apps Script Web-Apps
                 const response = await fetch(APPS_SCRIPT_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
                     body: JSON.stringify(payload)
                 });
 
                 if (!response.ok) {
-                    throw new Error(`Der Server antwortete mit Status ${response.status}.`);
+                    throw new Error(`HTTP-Fehler ${response.status}`);
                 }
 
                 const result = await response.json();
-                if (!result || result.status !== 'success') {
-                    throw new Error(result && result.message ? result.message : 'Unbekannter Fehler beim Speichern der Anmeldung.');
+                if (result && result.status === 'success') {
+                    openConfirmationModal(result.registrationId || 'GF-OK', false);
+                } else {
+                    throw new Error((result && result.message) || 'Unbekannte Antwort vom Server.');
                 }
-
-                openConfirmationModal(result.registrationId || 'GESPEICHERT', false);
             } catch (err) {
-                console.error('Fehler bei der Anmeldung:', err);
+                console.error('Fehler beim Absenden der Anmeldung:', err);
                 showValidationErrors(
                     [
                         'Die Anmeldung konnte leider nicht übermittelt werden. Bitte prüfe deine Internetverbindung und versuche es erneut.',
-                        'Falls das Problem weiterhin besteht, melde dich bitte direkt per E-Mail an Gemeindefreizeit.lgvbk@gmail.com.'
+                        `Technische Details: ${err.message}`
                     ],
-                    'Übertragungsfehler:'
+                    'Übermittlungsfehler:'
                 );
             } finally {
-                setSubmittingState(false);
+                setSubmitLoading(false);
             }
         }
 
         function openConfirmationModal(registrationId = '—', isDemo = false) {
             const totals = calculateTotals();
             document.getElementById('confirmEmailDisplay').textContent = state.email.trim();
+            document.getElementById('confirmPhoneDisplay').textContent = state.phone.trim();
             document.getElementById('confirmRegIdDisplay').textContent = registrationId;
             document.getElementById('confirmGrandTotal').textContent = formatEuro(totals.grandTotal);
 
             const demoNotice = document.getElementById('confirmDemoNotice');
-            if (isDemo) {
-                demoNotice.classList.remove('hidden');
-            } else {
-                demoNotice.classList.add('hidden');
+            if (demoNotice) {
+                demoNotice.classList.toggle('hidden', !isDemo);
             }
 
             const itemsHtml = [];
@@ -1250,6 +1331,7 @@
                 }
                 if (person.dietGluten) infoParts.push('Glutenfrei');
                 if (person.dietVegan) infoParts.push('Vegan');
+                if (calc.singleNightSurchargeTotal > 0) infoParts.push(`Nachtzuschlag: +${formatEuro(calc.singleNightSurchargeTotal)}`);
 
                 const wishes = [];
                 if (calc.isOver7 && person.roomWishPerson.trim()) {
@@ -1262,7 +1344,7 @@
                 itemsHtml.push(`
                     <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <div class="font-bold text-slate-900">${idx + 1}. ${escapeHtml(person.name.trim())}</div>
+                            <div class="font-bold text-slate-900">${idx + 1}. ${escapeHtml(getFullName(person))}</div>
                             <div class="text-xs text-slate-600 mt-0.5">${infoParts.join(' • ')}</div>
                             ${wishes.length > 0 ? `<div class="text-xs text-emerald-700 mt-1">Zimmerwunsch: ${wishes.join(' | ')}</div>` : ''}
                         </div>
@@ -1298,7 +1380,7 @@
                 itemsHtml.push(`
                     <div class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                            <div class="font-bold text-slate-900">Tagesgast ${idx + 1}: ${escapeHtml(guest.name.trim())}</div>
+                            <div class="font-bold text-slate-900">Tagesgast ${idx + 1}: ${escapeHtml(getFullName(guest))}</div>
                             <div class="text-xs text-slate-600 mt-0.5">${parts.join(' • ')}</div>
                         </div>
                         <div class="font-extrabold text-slate-900 shrink-0">${formatEuro(calc.total)}</div>
@@ -1348,7 +1430,8 @@
                         ['Wohnmobilstellplatz (Pauschale, max. 5)', '15,00 €', '30,00 €'],
                         ['Kurtaxe ab 16 J. (Pflicht, außer Tagesgäste)', '1,80 €', '3,60 €'],
                         ['Kurtaxe unter 16 J. (Pflicht, außer Tagesgäste)', '0,70 €', '1,40 €'],
-                        ['Bettengeldabgabe Dobel (Pflicht, nur Haus)', '0,25 €', '0,50 €']
+                        ['Bettengeldabgabe Dobel (Pflicht, nur Haus)', '0,25 €', '0,50 €'],
+                        ['Nachtzuschlag (Pflicht bei 1 Nacht, nur Haus)', '15,00 €', 'Entfällt']
                     ]
                 },
                 {
@@ -1445,7 +1528,8 @@
                 const calc = calculatePerson(person);
                 const accent = PERSON_ACCENTS[index % PERSON_ACCENTS.length];
                 const n = calc.nights;
-                const nameMissing = state.showValidation && (!person.name || person.name.trim().length < 2);
+                const firstNameMissing = state.showValidation && (!person.firstName || !person.firstName.trim());
+                const lastNameMissing = state.showValidation && (!person.lastName || !person.lastName.trim());
                 const ageMissing = state.showValidation && calc.ageNum === null;
 
                 return `
@@ -1513,21 +1597,36 @@
                         <!-- Card Body -->
                         <div class="p-4 sm:p-5 space-y-5">
 
-                            <!-- 1. Persönliche Pflichtangaben: Vor- und Nachname + Alter bei Anreise -->
+                            <!-- 1. Persönliche Pflichtangaben: Vorname, Nachname + Alter bei Anreise -->
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-                                <div class="sm:col-span-8">
-                                    <label for="person-name-${person.id}" class="block text-xs font-bold text-slate-700 mb-1">
-                                        Vor- und Nachname <span class="text-rose-600">*</span>
+                                <div class="sm:col-span-4">
+                                    <label for="person-firstname-${person.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                        Vorname <span class="text-rose-600">*</span>
                                     </label>
                                     <input
                                         type="text"
-                                        id="person-name-${person.id}"
-                                        value="${escapeHtml(person.name)}"
-                                        placeholder="z. B. Max Mustermann"
-                                        oninput="handlePersonTextInput(${person.id}, 'name', this.value)"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border ${nameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                        id="person-firstname-${person.id}"
+                                        value="${escapeHtml(person.firstName)}"
+                                        placeholder="z. B. Max"
+                                        oninput="handlePersonTextInput(${person.id}, 'firstName', this.value)"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border ${firstNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                     >
-                                    ${nameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vor- und Nachname eingeben.</p>` : ''}
+                                    ${firstNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vornamen eingeben.</p>` : ''}
+                                </div>
+
+                                <div class="sm:col-span-4">
+                                    <label for="person-lastname-${person.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                        Nachname <span class="text-rose-600">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="person-lastname-${person.id}"
+                                        value="${escapeHtml(person.lastName)}"
+                                        placeholder="z. B. Mustermann"
+                                        oninput="handlePersonTextInput(${person.id}, 'lastName', this.value)"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border ${lastNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+                                    >
+                                    ${lastNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Nachnamen eingeben.</p>` : ''}
                                 </div>
 
                                 <div class="sm:col-span-4">
@@ -1783,9 +1882,9 @@
                                 </div>
                             ` : ''}
 
-                            <!-- 6. Pflichtabgaben Gemeinde Dobel (transparent & gesperrt) -->
+                            <!-- 6. Pflichtabgaben & Zuschläge (transparent & gesperrt) -->
                             <div class="rounded-xl bg-sky-50/70 border border-sky-200/80 p-3 space-y-1.5">
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-900">Pflichtabgaben Gemeinde Dobel (pro Person)</p>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-sky-900">Pflichtabgaben &amp; Zuschläge (pro Person)</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                                     <div class="flex items-center justify-between bg-white/80 rounded-lg px-2.5 py-1.5 border border-sky-100">
                                         <span class="flex items-center gap-1.5 text-slate-700">
@@ -1800,6 +1899,13 @@
                                             <span>Bettengeldabgabe ${calc.isWohnmobil ? '(entfällt)' : `(${n}× 0,25 €)`}</span>
                                         </span>
                                         <span class="font-bold ${calc.isWohnmobil ? 'text-slate-400' : 'text-sky-900'}">${formatEuro(calc.bettengeldTotal)}</span>
+                                    </div>
+                                    <div class="sm:col-span-2 flex items-center justify-between bg-white/80 rounded-lg px-2.5 py-1.5 border border-sky-100">
+                                        <span class="flex items-center gap-1.5 text-slate-700">
+                                            <input type="checkbox" ${calc.singleNightSurchargeTotal > 0 ? 'checked' : ''} disabled class="w-3.5 h-3.5 rounded text-sky-600 opacity-80 cursor-not-allowed">
+                                            <span>Nachtzuschlag ${calc.isWohnmobil ? '(entfällt bei Wohnmobil)' : n === 1 ? '(Pflicht bei 1 Nacht)' : '(entfällt bei 2 Nächten)'}</span>
+                                        </span>
+                                        <span class="font-bold ${calc.singleNightSurchargeTotal > 0 ? 'text-sky-900' : 'text-slate-400'}">${formatEuro(calc.singleNightSurchargeTotal)}</span>
                                     </div>
                                 </div>
                             </div>
@@ -1849,7 +1955,7 @@
                             <span class="text-xs font-semibold text-amber-800">15,00 € / Nacht pro Stellplatz (max. ${MAX_WOHNMOBIL_PITCHES})</span>
                         </div>
                         <p class="text-xs text-amber-900 mt-1">
-                            Wähle hier, wie viele Stellplätze insgesamt für eure Anmeldung benötigt werden. Kein Bettengeld für Wohnmobilnutzer.
+                            Wähle hier, wie viele Stellplätze insgesamt für eure Anmeldung benötigt werden. Kein Bettengeld und kein Nachtzuschlag für Wohnmobilnutzer.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
@@ -1894,7 +2000,8 @@
 
             container.innerHTML = state.dayGuests.map((guest, idx) => {
                 const calc = calculateDayGuest(guest);
-                const nameMissing = state.showValidation && (!guest.name || guest.name.trim().length < 2);
+                const firstNameMissing = state.showValidation && (!guest.firstName || !guest.firstName.trim());
+                const lastNameMissing = state.showValidation && (!guest.lastName || !guest.lastName.trim());
 
                 return `
                     <div class="rounded-2xl border border-indigo-200 border-l-4 border-l-indigo-500 bg-indigo-50/30 p-4 space-y-4">
@@ -1928,23 +2035,37 @@
                             </div>
                         </div>
 
-                        <!-- Pflichtfeld Name + Erwachsene/r vs Kind -->
+                        <!-- Pflichtfelder Vorname & Nachname + Erwachsene/r vs Kind -->
                         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                            <div class="sm:col-span-7">
-                                <label for="dayguest-name-${guest.id}" class="block text-xs font-bold text-slate-700 mb-1">
-                                    Vor- und Nachname <span class="text-rose-600">*</span>
+                            <div class="sm:col-span-4">
+                                <label for="dayguest-firstname-${guest.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                    Vorname <span class="text-rose-600">*</span>
                                 </label>
                                 <input
                                     type="text"
-                                    id="dayguest-name-${guest.id}"
-                                    value="${escapeHtml(guest.name)}"
-                                    placeholder="z. B. Lisa Beispiel"
-                                    oninput="handleDayGuestNameInput(${guest.id}, this.value)"
-                                    class="w-full px-3.5 py-2 rounded-xl border ${nameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                    id="dayguest-firstname-${guest.id}"
+                                    value="${escapeHtml(guest.firstName)}"
+                                    placeholder="z. B. Lisa"
+                                    oninput="handleDayGuestTextInput(${guest.id}, 'firstName', this.value)"
+                                    class="w-full px-3.5 py-2 rounded-xl border ${firstNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 >
-                                ${nameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vor- und Nachname eingeben.</p>` : ''}
+                                ${firstNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vornamen eingeben.</p>` : ''}
                             </div>
-                            <div class="sm:col-span-5">
+                            <div class="sm:col-span-4">
+                                <label for="dayguest-lastname-${guest.id}" class="block text-xs font-bold text-slate-700 mb-1">
+                                    Nachname <span class="text-rose-600">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="dayguest-lastname-${guest.id}"
+                                    value="${escapeHtml(guest.lastName)}"
+                                    placeholder="z. B. Beispiel"
+                                    oninput="handleDayGuestTextInput(${guest.id}, 'lastName', this.value)"
+                                    class="w-full px-3.5 py-2 rounded-xl border ${lastNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                                >
+                                ${lastNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Nachnamen eingeben.</p>` : ''}
+                            </div>
+                            <div class="sm:col-span-4">
                                 <span class="block text-xs font-bold text-slate-700 mb-1">Preiskategorie</span>
                                 <div class="grid grid-cols-2 gap-1.5">
                                     <button type="button" onclick="updateDayGuestField(${guest.id}, 'type', 'adult')"
@@ -2009,6 +2130,7 @@
             document.getElementById('subTotalExtras').textContent = formatEuro(totals.extrasTotal);
             document.getElementById('subTotalKurtaxe').textContent = formatEuro(totals.kurtaxeTotal);
             document.getElementById('subTotalBettengeld').textContent = formatEuro(totals.bettengeldTotal);
+            document.getElementById('subTotalSingleNight').textContent = formatEuro(totals.singleNightSurchargeTotal);
 
             const breakdownEl = document.getElementById('summaryBreakdown');
             if (totalCount === 0) {
@@ -2020,7 +2142,7 @@
 
             totals.personResults.forEach(({ person, calc: c }, idx) => {
                 const accent = PERSON_ACCENTS[idx % PERSON_ACCENTS.length];
-                const displayName = person.name.trim() || `Person ${idx + 1}`;
+                const displayName = getFullName(person) || `Person ${idx + 1}`;
                 const nText = c.nights === 1 ? '1 Nacht' : '2 Nächte';
                 const details = [];
 
@@ -2037,6 +2159,7 @@
                 if (c.dietTotal > 0) details.push(`Sonderkost: +${formatEuro(c.dietTotal)}`);
                 if (c.kurtaxeTotal > 0) details.push(`Kurtaxe: +${formatEuro(c.kurtaxeTotal)}`);
                 if (c.bettengeldTotal > 0) details.push(`Bettengeld: +${formatEuro(c.bettengeldTotal)}`);
+                if (c.singleNightSurchargeTotal > 0) details.push(`Nachtzuschlag: +${formatEuro(c.singleNightSurchargeTotal)}`);
 
                 lines.push(`
                     <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-2.5">
@@ -2065,7 +2188,7 @@
             }
 
             totals.dayGuestResults.forEach(({ guest, calc: c }, idx) => {
-                const displayName = guest.name.trim() || `Tagesgast ${idx + 1}`;
+                const displayName = getFullName(guest) || `Tagesgast ${idx + 1}`;
                 lines.push(`
                     <div class="rounded-xl bg-indigo-50/50 border border-indigo-200/70 p-2.5 flex items-center justify-between gap-2">
                         <div class="truncate">
