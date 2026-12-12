@@ -237,6 +237,7 @@
                                     id="registrationEmail"
                                     placeholder="name@beispiel.de"
                                     oninput="handleEmailInput(this.value)"
+                                    onchange="handleEmailInput(this.value)"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                 >
                             </div>
@@ -250,6 +251,7 @@
                                     id="registrationPhone"
                                     placeholder="z. B. 0170 1234567"
                                     oninput="handlePhoneInput(this.value)"
+                                    onchange="handlePhoneInput(this.value)"
                                     class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                 >
                             </div>
@@ -554,6 +556,7 @@
                 age: ageStr,
                 nights: overrides.nights === 1 ? 1 : DEFAULT_NIGHTS,
                 ecStatus,
+                pendingEcStatus: overrides.pendingEcStatus || null,
                 roomType,
                 hasDuWc,
                 bedding: Boolean(overrides.bedding),
@@ -866,6 +869,10 @@
             // Abhängigkeiten bei Alterswechsel bereinigen
             if (newAgeNum === null || newAgeNum < 16) {
                 person.ecStatus = null;
+            } else if (person.pendingEcStatus && !person.ecStatus) {
+                // Vorgemerkten EC-Tarif aus der Schnellauswahl aktivieren, sobald Alter >= 16 eingegeben wurde
+                person.ecStatus = person.pendingEcStatus;
+                person.pendingEcStatus = null;
             }
             if (newAgeNum === null || newAgeNum < 18) {
                 if (person.roomType === 'ez') {
@@ -1036,7 +1043,7 @@
             }
         }
 
-        // Schnellvorlagen
+        // Schnellvorlagen (ohne vorausgewähltes Alter – Alter wird immer selbst eingetragen)
         function applyPreset(type) {
             state.people = [];
             state.dayGuests = [];
@@ -1045,20 +1052,20 @@
             hideValidationError();
 
             if (type === 'single') {
-                state.people.push(createPersonObject('28', { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard' }));
             } else if (type === 'couple') {
-                state.people.push(createPersonObject('34', { nights: 2, roomType: 'dz', hasDuWc: true }));
-                state.people.push(createPersonObject('32', { nights: 2, roomType: 'dz', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'dz', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'dz', hasDuWc: true }));
             } else if (type === 'family') {
-                state.people.push(createPersonObject('38', { nights: 2, roomType: 'standard', hasDuWc: true }));
-                state.people.push(createPersonObject('36', { nights: 2, roomType: 'standard', hasDuWc: true }));
-                state.people.push(createPersonObject('10', { nights: 2, roomType: 'standard' }));
-                state.people.push(createPersonObject('6',  { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard' }));
             } else if (type === 'ec_family') {
-                state.people.push(createPersonObject('35', { nights: 2, ecStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
-                state.people.push(createPersonObject('33', { nights: 2, ecStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
-                state.people.push(createPersonObject('9',  { nights: 2, roomType: 'standard' }));
-                state.people.push(createPersonObject('2',  { nights: 2, roomType: 'standard', kinderbett: true }));
+                state.people.push(createPersonObject('', { nights: 2, pendingEcStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, pendingEcStatus: 'ec_verdiener', roomType: 'standard', hasDuWc: true }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard' }));
+                state.people.push(createPersonObject('', { nights: 2, roomType: 'standard' }));
             }
             syncWohnmobilPitchDefaults();
             renderAll();
@@ -1073,15 +1080,21 @@
             state.phone = '';
             state.showValidation = false;
             const emailInput = document.getElementById('registrationEmail');
-            if (emailInput) emailInput.value = '';
+            if (emailInput) {
+                emailInput.value = '';
+                emailInput.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
             const phoneInput = document.getElementById('registrationPhone');
-            if (phoneInput) phoneInput.value = '';
+            if (phoneInput) {
+                phoneInput.value = '';
+                phoneInput.classList.remove('border-rose-400', 'bg-rose-50/40');
+            }
             hideValidationError();
             renderAll();
         }
 
         // =========================================================================
-        // 6. VALIDIERUNG & VERBINDLICHE ANMELDUNG (GOOGLE SHEETS + GMAIL)
+        // 6. VALIDIERUNG & VERBINDLICHE ANMELDUNG
         // =========================================================================
 
         function hideValidationError() {
@@ -1092,11 +1105,11 @@
             }
         }
 
-        function showValidationErrors(errors, title = 'Bitte prüfe noch folgende Pflichtangaben:') {
+        function showValidationErrors(errors, heading = 'Bitte prüfe noch folgende Pflichtangaben:') {
             const box = document.getElementById('validationErrorBox');
             if (!box) return;
             box.innerHTML = `
-                <p class="font-bold text-rose-900">${escapeHtml(title)}</p>
+                <p class="font-bold text-rose-900">${escapeHtml(heading)}</p>
                 <ul class="list-disc pl-4 space-y-0.5">
                     ${errors.map(e => `<li>${escapeHtml(e)}</li>`).join('')}
                 </ul>
@@ -1117,7 +1130,38 @@
             if (label) label.textContent = loading ? 'Anmeldung wird übermittelt…' : 'Jetzt verbindlich anmelden';
         }
 
+        // Liest vor dem Absenden alle sichtbaren Eingabefelder nochmals direkt aus dem DOM aus
+        // (sichert auch Browser-Autofill und mobile Tastaturen zuverlässig ab)
+        function syncDomInputsToState() {
+            state.people.forEach(p => {
+                const fnEl = document.getElementById(`person-firstname-${p.id}`);
+                const lnEl = document.getElementById(`person-lastname-${p.id}`);
+                const ageEl = document.getElementById(`person-age-${p.id}`);
+                const wpEl = document.getElementById(`person-wishperson-${p.id}`);
+                const woEl = document.getElementById(`person-wishother-${p.id}`);
+
+                if (fnEl) p.firstName = fnEl.value;
+                if (lnEl) p.lastName = lnEl.value;
+                if (ageEl) p.age = String(ageEl.value).replace(/\D/g, '').slice(0, 3);
+                if (wpEl) p.roomWishPerson = wpEl.value;
+                if (woEl) p.roomWishOther = woEl.value;
+            });
+
+            state.dayGuests.forEach(g => {
+                const fnEl = document.getElementById(`dayguest-firstname-${g.id}`);
+                const lnEl = document.getElementById(`dayguest-lastname-${g.id}`);
+                if (fnEl) g.firstName = fnEl.value;
+                if (lnEl) g.lastName = lnEl.value;
+            });
+
+            const emailEl = document.getElementById('registrationEmail');
+            const phoneEl = document.getElementById('registrationPhone');
+            if (emailEl) state.email = emailEl.value;
+            if (phoneEl) state.phone = phoneEl.value;
+        }
+
         function buildRegistrationPayload() {
+            syncDomInputsToState();
             const totals = calculateTotals();
             return {
                 email: state.email.trim(),
@@ -1151,7 +1195,14 @@
                     roomWishOther: (!calc.isWohnmobil && calc.isOver7) ? person.roomWishOther.trim() : '',
                     effectiveBasePerNight: calc.effectiveBasePerNight,
                     baseTotal: calc.baseTotal,
+                    roomSurchargeTotal: calc.roomSurchargeTotal,
+                    duWcTotal: calc.duWcTotal,
                     roomTotal: calc.roomTotal,
+                    beddingTotal: calc.beddingTotal,
+                    towelTotal: calc.towelTotal,
+                    dietGlutenTotal: calc.dietGlutenTotal,
+                    dietVeganTotal: calc.dietVeganTotal,
+                    dietTotal: calc.dietTotal,
                     extrasTotal: calc.extrasTotal,
                     kurtaxeTotal: calc.kurtaxeTotal,
                     bettengeldTotal: calc.bettengeldTotal,
@@ -1193,6 +1244,7 @@
 
         async function submitRegistration() {
             if (isSubmitting) return;
+            syncDomInputsToState();
 
             const errors = [];
             state.showValidation = true;
@@ -1256,6 +1308,7 @@
             if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('DEINE_APPS_SCRIPT_WEBAPP_URL')) {
                 const demoId = 'GF-DEMO-' + Math.floor(1000 + Math.random() * 9000);
                 openConfirmationModal(demoId, true);
+                resetForm();
                 return;
             }
 
@@ -1278,6 +1331,7 @@
                 const result = await response.json();
                 if (result && result.status === 'success') {
                     openConfirmationModal(result.registrationId || 'GF-OK', false);
+                    resetForm();
                 } else {
                     throw new Error((result && result.message) || 'Unbekannte Antwort vom Server.');
                 }
@@ -1609,6 +1663,7 @@
                                         value="${escapeHtml(person.firstName)}"
                                         placeholder="z. B. Max"
                                         oninput="handlePersonTextInput(${person.id}, 'firstName', this.value)"
+                                        onchange="handlePersonTextInput(${person.id}, 'firstName', this.value)"
                                         class="w-full px-3.5 py-2.5 rounded-xl border ${firstNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                     >
                                     ${firstNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vornamen eingeben.</p>` : ''}
@@ -1624,6 +1679,7 @@
                                         value="${escapeHtml(person.lastName)}"
                                         placeholder="z. B. Mustermann"
                                         oninput="handlePersonTextInput(${person.id}, 'lastName', this.value)"
+                                        onchange="handlePersonTextInput(${person.id}, 'lastName', this.value)"
                                         class="w-full px-3.5 py-2.5 rounded-xl border ${lastNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                     >
                                     ${lastNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Nachnamen eingeben.</p>` : ''}
@@ -1643,6 +1699,7 @@
                                             value="${escapeHtml(person.age)}"
                                             placeholder="z. B. 32"
                                             oninput="handlePersonAgeInput(${person.id}, this.value, this)"
+                                            onchange="handlePersonAgeInput(${person.id}, this.value, this)"
                                             class="w-full px-3.5 py-2.5 pr-14 rounded-xl border ${ageMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
                                         >
                                         <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">Jahre</span>
@@ -1866,16 +1923,20 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                         <input
                                             type="text"
+                                            id="person-wishperson-${person.id}"
                                             value="${escapeHtml(person.roomWishPerson)}"
                                             placeholder="Andere Person (z. B. Freund/in)"
                                             oninput="handlePersonTextInput(${person.id}, 'roomWishPerson', this.value)"
+                                            onchange="handlePersonTextInput(${person.id}, 'roomWishPerson', this.value)"
                                             class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                         >
                                         <input
                                             type="text"
+                                            id="person-wishother-${person.id}"
                                             value="${escapeHtml(person.roomWishOther)}"
                                             placeholder="Sonstiges (z. B. ruhige Lage, Erdgeschoss)"
                                             oninput="handlePersonTextInput(${person.id}, 'roomWishOther', this.value)"
+                                            onchange="handlePersonTextInput(${person.id}, 'roomWishOther', this.value)"
                                             class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                                         >
                                     </div>
@@ -2047,6 +2108,7 @@
                                     value="${escapeHtml(guest.firstName)}"
                                     placeholder="z. B. Lisa"
                                     oninput="handleDayGuestTextInput(${guest.id}, 'firstName', this.value)"
+                                    onchange="handleDayGuestTextInput(${guest.id}, 'firstName', this.value)"
                                     class="w-full px-3.5 py-2 rounded-xl border ${firstNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 >
                                 ${firstNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Vornamen eingeben.</p>` : ''}
@@ -2061,6 +2123,7 @@
                                     value="${escapeHtml(guest.lastName)}"
                                     placeholder="z. B. Beispiel"
                                     oninput="handleDayGuestTextInput(${guest.id}, 'lastName', this.value)"
+                                    onchange="handleDayGuestTextInput(${guest.id}, 'lastName', this.value)"
                                     class="w-full px-3.5 py-2 rounded-xl border ${lastNameMissing ? 'border-rose-400 bg-rose-50/40' : 'border-slate-300 bg-white'} text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                                 >
                                 ${lastNameMissing ? `<p class="text-[11px] text-rose-600 font-medium mt-1">Bitte Nachnamen eingeben.</p>` : ''}
